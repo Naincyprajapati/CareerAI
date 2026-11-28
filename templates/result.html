@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareerAI Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        h1 {
+            color: #1d3557;
+        }
+
+        h2 {
+            color: #0077b6;
+        }
+
+        .matched {
+            color: green;
+        }
+
+        .missing {
+            color: red;
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CareerAI Results</h1>
+
+    <p><b>Your Skills:</b> {{ skills | join(', ') }}</p>
+
+    {% if recommendations %}
+
+        {% for item in recommendations %}
+
+            <div class="card">
+
+                <h2>{{ item.job }}</h2>
+
+                <p class="matched">
+                    <b>Matched Skills:</b>
+                    {{ item.matched | join(', ') }}
+                </p>
+
+                <p class="missing">
+                    <b>Missing Skills:</b>
+                    {{ item.missing | join(', ') if item.missing else 'No missing skills!' }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <h3>No suitable jobs found.</h3>
+
+    {% endif %}
+
+    <a href="/">Go Back</a>
+
+</div>
+
+</body>
+</html>
