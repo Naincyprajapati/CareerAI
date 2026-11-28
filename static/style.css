@@ -1,0 +1,18 @@
+/* CareerAI Hero Background */
+
+.hero {
+    min-height: 650px;
+    padding: 100px 6%;
+    background-image:
+        linear-gradient(
+            rgba(3, 12, 40, 0.35),
+            rgba(3, 12, 40, 0.45)
+        ),
+        url("/static/hero-bg.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+}

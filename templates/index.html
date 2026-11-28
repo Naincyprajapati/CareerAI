@@ -1,91 +1,336 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareerAI - Smart Career Assistant</title><style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f1f5ff;
-        color: #1e293b;
+    <title>CareerAI - Smart Career Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #06143b;
+            color: white;
+        }
+
+        /* MAIN HERO BACKGROUND */
+        .hero {
+            min-height: 100vh;
+            background-image: url("/static/hero-bg.jpeg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 0 5% 40px;
+        }
+
+        /* NAVBAR */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        header h2 {
+            font-size: 28px;
+            color: white;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .nav-button {
+            background: #1764ff;
+            padding: 12px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* HERO CONTENT */
+        .hero-content {
+            padding-top: 65px;
+            max-width: 650px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 30px;
+            background: rgba(30, 100, 255, 0.25);
+            border: 1px solid #38bdf8;
+            color: #7de3ff;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 {
+            font-size: 60px;
+            line-height: 1.1;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 span {
+            color: #38bdf8;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #dbeafe;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            margin-top: 28px;
+        }
+
+        .primary-button,
+        .secondary-button {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .primary-button {
+            background: linear-gradient(90deg, #078bff, #373bff);
+            color: white;
+        }
+
+        .secondary-button {
+            border: 1px solid #38bdf8;
+            color: white;
+        }
+
+        /* FEATURE CARDS - SAME BACKGROUND */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 55px;
+        }
+
+        .card {
+            background: rgba(12, 39, 94, 0.78);
+            border: 1px solid rgba(100, 180, 255, 0.3);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            background: rgba(28, 65, 140, 0.9);
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 900px) {
+            nav {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .hero-buttons a {
+                margin-bottom: 12px;
+            }
+        }
+        /* COMPACT DESKTOP HOME PAGE */
+
+@media (min-width: 901px) {
+
+    .hero {
+        min-height: 100vh;
+        padding: 0 4% 20px;
     }
 
     header {
-        background: #172554;
-        color: white;
-        padding: 22px 8%;
-        display: flex;
-        justify-content: space-between;
+        padding: 14px 0;
     }
 
-    .hero {
-        text-align: center;
-        padding: 100px 20px;
+    .hero-content {
+        padding-top: 35px;
     }
 
-    .hero h1 {
-        font-size: 42px;
-        color: #172554;
+    .hero-content h1 {
+        font-size: 48px;
+        margin-bottom: 15px;
     }
 
-    .hero p {
-        font-size: 18px;
-        color: #64748b;
-    }
-
-    button {
-        background: #2563eb;
-        color: white;
-        border: none;
-        padding: 15px 30px;
-        border-radius: 8px;
-        cursor: pointer;
+    .hero-content p {
         font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .badge {
+        margin-bottom: 15px;
+        padding: 9px 16px;
+    }
+
+    .hero-buttons {
+        margin-top: 20px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        padding: 12px 22px;
     }
 
     .features {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        padding: 30px;
+        margin-top: 30px;
+        gap: 16px;
     }
 
     .card {
-        background: white;
-        padding: 25px;
-        width: 220px;
-        border-radius: 12px;
-        text-align: center;
-        box-shadow: 0 4px 12px #00000010;
+        padding: 18px;
     }
-</style>
 
-</head><body><header>
-    <h2>CareerAI 🤖</h2>
-    <span>Smart Career Assistant</span>
-</header><section class="hero">
-    <h1>Find Your Dream Career With AI</h1><p>
-    Analyze your skills, discover suitable jobs
-    and identify your missing skills.
-</p>
+    .card-icon {
+        font-size: 26px;
+        margin-bottom: 10px;
+    }
 
-<button>Get Started</button>
+    .card h3 {
+        font-size: 19px;
+        margin-bottom: 8px;
+    }
 
-</section><section class="features"><div class="card">
-    <h3>📄 Resume Analyzer</h3>
-    <p>Analyze your resume and detect skills.</p>
-</div>
+    .card p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+    </style>
+</head>
 
-<div class="card">
-    <h3>🤖 Job Recommendation</h3>
-    <p>Discover jobs according to your skills.</p>
-</div>
+<body>
 
-<div class="card">
-    <h3>🎯 Skill Gap Analysis</h3>
-    <p>Find the skills you need to learn.</p>
-</div>
+    <section class="hero">
 
-</section></body>
+        <!-- NAVBAR -->
+        <header>
+            <h2>🎓 CareerAI</h2>
+
+            <nav>
+                <a href="/">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="/jobs">Explore Jobs</a>
+            </nav>
+
+            <a href="/jobs" class="nav-button">💼 Find Jobs</a>
+        </header>
+
+        <!-- HERO CONTENT -->
+        <div class="hero-content">
+
+            <div class="badge">
+                ✨ AI-Powered Career Platform
+            </div>
+
+            <h1>
+                Find Your Dream<br>
+                Career With <span>AI</span>
+            </h1>
+
+            <p>
+                Analyze your skills, discover suitable jobs,
+                identify missing skills, and take the next step
+                toward your dream career with intelligent AI assistance.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#features" class="primary-button">
+                    Get Started →
+                </a>
+
+                <a href="#features" class="secondary-button">
+                    ▦ Explore Features
+                </a>
+            </div>
+
+        </div>
+
+        <!-- FEATURE CARDS -->
+        <section class="features" id="features">
+
+            <div class="card">
+                <div class="card-icon">📄</div>
+                <h3>Resume Analyzer</h3>
+                <p>
+                    Analyze your resume and know your strengths.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💼</div>
+                <h3>Job Recommendation</h3>
+                <p>
+                    Discover jobs matching your skills and interests.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📈</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>
+                    Find the skills you need to learn for your dream career.
+                </p>
+            </div>
+
+        </section>
+
+    </section>
+
+</body>
 </html>
