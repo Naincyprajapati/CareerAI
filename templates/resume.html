@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - Resume Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            background: #06143b;
+        }
+
+        .page {
+            height: 100vh;
+            background-image:
+                linear-gradient(rgba(3,12,45,0.30), rgba(3,12,45,0.50)),
+                url("/static/hero-bg.jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 15px 5%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        header h2 {
+            font-size: 28px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+        .main {
+            max-width: 750px;
+            margin: 10px auto;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 30px;
+            background: rgba(30,100,255,0.25);
+            border: 1px solid #38bdf8;
+            color: #7de3ff;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        h1 span {
+            color: #38bdf8;
+        }
+
+        .subtitle {
+            color: #dbeafe;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .upload-box {
+            background: rgba(10,35,85,0.85);
+            border: 2px dashed #38bdf8;
+            border-radius: 22px;
+            padding: 15px 25px;
+        }
+
+        .upload-icon {
+            font-size: 45px;
+            margin-bottom: 5px;
+        }
+
+        .upload-box h2 {
+            margin-bottom: 12px;
+        }
+
+        .upload-box p {
+            color: #dbeafe;
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .upload-label {
+            display: inline-block;
+            background: #1764ff;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .upload-label:hover {
+            background: #3780ff;
+        }
+
+        #file-name {
+            margin-top: 20px;
+            color: #7de3ff;
+            word-break: break-word;
+        }
+
+        .analyze-button {
+            margin-top: 10px;
+            padding: 11px 25px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #078bff, #373bff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .analyze-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #bfdbfe;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .main {
+                margin-top: 35px;
+            }
+
+            .upload-box {
+                padding: 30px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header>
+            <h2>🎓 CareerAI</h2>
+            <a href="/get-started" class="back-button">
+                ← Back
+            </a>
+        </header>
+
+        <div class="main">
+
+            <div class="badge">
+                ✨ AI Resume Analysis
+            </div>
+
+            <h1>Resume <span>Analyzer</span></h1>
+
+            <p class="subtitle">
+                Upload your resume to discover your strengths,
+                improve your profile, and get insights for your career.
+            </p>
+
+            <div class="upload-box">
+
+                <div class="upload-icon">📄</div>
+
+                <h2>Upload Your Resume</h2>
+
+                <p>Choose your resume in PDF format</p>
+
+                <label for="resume-file" class="upload-label">
+                    📂 Choose File
+                </label>
+
+                <input
+                    type="file"
+                    id="resume-file"
+                    accept=".pdf"
+                >
+
+                <div id="file-name">
+                    No file selected
+                </div>
+
+                <button class="analyze-button" type="button">
+                    ✨ Analyze Resume
+                </button>
+
+                <div class="note">
+                    Supported format: PDF
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const resumeInput = document.getElementById("resume-file");
+        const fileName = document.getElementById("file-name");
+
+        resumeInput.addEventListener("change", function() {
+            if (resumeInput.files.length > 0) {
+                fileName.textContent = "Selected: " +
+                    resumeInput.files[0].name;
+            } else {
+                fileName.textContent = "No file selected";
+            }
+        });
+    </script>
+
+</body>
+</html>

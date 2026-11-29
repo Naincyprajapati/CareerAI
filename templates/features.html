@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - Choose Your Tool</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            background: #06143b;
+        }
+
+        .page {
+            height: 100vh;
+            background-image:
+                linear-gradient(rgba(3,12,45,0.30), rgba(3,12,45,0.50)),
+                url("/static/hero-bg.jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 15px 5%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        header h2 {
+            font-size: 28px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+        .heading {
+            text-align: center;
+            margin: 30px auto 25px;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .heading h1 span {
+            color: #38bdf8;
+        }
+
+        .heading p {
+            color: #dbeafe;
+            font-size: 17px;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .tool-card {
+            text-decoration: none;
+            color: white;
+            background: rgba(10,35,85,0.80);
+            border: 1px solid rgba(100,180,255,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            background: rgba(25,65,140,0.90);
+            border-color: #38bdf8;
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .tool-card h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .tool-card p {
+            color: #dbeafe;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .explore {
+            color: #7de3ff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .tools {
+                grid-template-columns: 1fr;
+                max-width: 550px;
+            }
+
+            .heading h1 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h2 {
+                font-size: 22px;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .tool-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <header>
+            <h2>🎓 CareerAI</h2>
+            <a href="/" class="back-button">← Back to Home</a>
+        </header>
+
+        <div class="heading">
+            <h1>Choose Your <span>Career Tool</span></h1>
+            <p>Select a tool to begin your career journey with AI.</p>
+        </div>
+
+        <section class="tools">
+
+            <a href="/resume-analyzer" class="tool-card">
+                <div class="icon">📄</div>
+                <h2>Resume Analyzer</h2>
+                <p>
+                    Upload your resume, analyze your strengths,
+                    and get insights to improve your profile.
+                </p>
+                <div class="explore">Analyze Resume →</div>
+            </a>
+
+            <a href="/jobs" class="tool-card">
+                <div class="icon">💼</div>
+                <h2>Job Recommendation</h2>
+                <p>
+                    Discover job opportunities that match your
+                    skills, interests, and career goals.
+                </p>
+                <div class="explore">Find Jobs →</div>
+            </a>
+
+            <a href="/skill-gap" class="tool-card">
+                <div class="icon">📈</div>
+                <h2>Skill Gap Analysis</h2>
+                <p>
+                    Identify missing skills and discover what
+                    you need to learn for your dream career.
+                </p>
+                <div class="explore">Check Skills →</div>
+            </a>
+
+        </section>
+
+    </div>
+
+</body>
+</html>
