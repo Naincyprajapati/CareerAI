@@ -1,470 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>CareerAI | Explore Features</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:#080b20;
-    color:white;
-    min-height:100vh;
-    overflow-x:hidden;
-}
-
-/* BACKGROUND GLOW */
-
-body::before{
-    content:"";
-    position:fixed;
-    width:500px;
-    height:500px;
-    background:#5425c9;
-    filter:blur(180px);
-    opacity:.25;
-    top:100px;
-    left:-200px;
-    z-index:-1;
-}
-
-body::after{
-    content:"";
-    position:fixed;
-    width:450px;
-    height:450px;
-    background:#087fbd;
-    filter:blur(180px);
-    opacity:.2;
-    bottom:0;
-    right:-150px;
-    z-index:-1;
-}
-
-/* NAVBAR */
-
-nav{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:22px 8%;
-    background:rgba(10,14,40,.8);
-    border-bottom:1px solid #ffffff15;
-    position:sticky;
-    top:0;
-    z-index:100;
-    backdrop-filter:blur(15px);
-}
-
-.logo{
-    font-size:27px;
-    font-weight:800;
-    background:linear-gradient(90deg,#55d6ff,#b27aff);
-    -webkit-background-clip:text;
-    background-clip: text;
-    -webkit-text-fill-color:transparent;
-}
-
-.nav-links{
-    display:flex;
-    gap:30px;
-}
-
-.nav-links a{
-    text-decoration:none;
-    color:#c4c8e5;
-    font-size:14px;
-    transition:.3s;
-}
-
-.nav-links a:hover{
-    color:#70dfff;
-}
-
-/* HERO SECTION */
-
-.hero{
-    text-align:center;
-    padding:75px 20px 35px;
-    animation:fadeUp 1s ease;
-}
-
-.tag{
-    display:inline-block;
-    padding:9px 20px;
-    border-radius:30px;
-    background:#27215b;
-    border:1px solid #7765ff;
-    color:#a9a0ff;
-    font-size:12px;
-    margin-bottom:25px;
-}
-
-.hero h1{
-    font-size:48px;
-    font-weight:800;
-    line-height:1.3;
-    margin-bottom:18px;
-}
-
-.gradient-text{
-    background:linear-gradient(90deg,#58d9ff,#a78bfa,#e58cff);
-    -webkit-background-clip:text;
-    background-clip: text;
-    -webkit-text-fill-color:transparent;
-}
-
-.hero p{
-    color:#a9b0d0;
-    font-size:15px;
-    line-height:1.9;
-    max-width:650px;
-    margin:auto;
-}
-
-/* FEATURE CARDS */
-
-.features{
-    display:flex;
-    justify-content:center;
-    align-items:stretch;
-    flex-wrap:wrap;
-    gap:28px;
-    padding:55px 8% 90px;
-}
-
-.card{
-    width:300px;
-    padding:35px 25px;
-    text-align:center;
-    border-radius:20px;
-
-    background:linear-gradient(
-        145deg,
-        rgba(37,53,115,.65),
-        rgba(23,20,60,.85)
-    );
-
-    border:1px solid rgba(133,124,255,.35);
-
-    backdrop-filter:blur(15px);
-
-    position:relative;
-    overflow:hidden;
-
-    transition:.4s;
-
-    animation:fadeUp 1s ease;
-}
-
-.card:hover{
-    transform:translateY(-15px) scale(1.03);
-    border-color:#58d9ff;
-    box-shadow:0 15px 45px #426cff55;
-}
-
-.card::before{
-    content:"";
-    position:absolute;
-    width:150px;
-    height:150px;
-    background:#6555ff;
-    filter:blur(90px);
-    opacity:.15;
-    top:-50px;
-    left:70px;
-}
-
-.icon{
-    width:85px;
-    height:85px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    margin:0 auto 25px;
-
-    border-radius:22px;
-
-    background:linear-gradient(
-        135deg,
-        #426cff,
-        #a34dff
-    );
-
-    font-size:40px;
-
-    box-shadow:0 0 30px #815bff66;
-
-    transition:.4s;
-}
-
-.card:hover .icon{
-    transform:rotate(8deg) scale(1.1);
-}
-
-.card h2{
-    font-size:21px;
-    font-weight:700;
-    margin-bottom:15px;
-}
-
-.card p{
-    color:#b2badb;
-    font-size:13px;
-    line-height:1.9;
-    min-height:75px;
-}
-
-.card a{
-    display:inline-block;
-    padding:12px 23px;
-    margin-top:25px;
-
-    border-radius:10px;
-
-    background:linear-gradient(
-        90deg,
-        #426cff,
-        #a34dff
-    );
-
-    color:white;
-    text-decoration:none;
-    font-size:13px;
-    font-weight:600;
-
-    transition:.3s;
-}
-
-.card a:hover{
-    box-shadow:0 0 25px #815bff99;
-    transform:translateY(-3px);
-}
-
-/* BOTTOM SECTION */
-
-.bottom{
-    text-align:center;
-    padding:35px 20px 65px;
-}
-
-.bottom h2{
-    font-size:25px;
-    margin-bottom:12px;
-}
-
-.bottom p{
-    color:#a9b0d0;
-    font-size:14px;
-}
-
-/* FOOTER */
-
-footer{
-    text-align:center;
-    padding:22px;
-    border-top:1px solid #ffffff15;
-    color:#929aba;
-    font-size:13px;
-}
-
-/* ANIMATION */
-
-@keyframes fadeUp{
-
-    from{
-        opacity:0;
-        transform:translateY(30px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px){
-
-    .hero h1{
-        font-size:34px;
-    }
-
-    .features{
-        padding:35px 15px 60px;
-    }
-
-    .nav-links{
-        gap:12px;
-    }
-
-    nav{
-        padding:18px 5%;
-    }
-
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - Choose Your Tool</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            background: #06143b;
+        }
+
+        .page {
+            height: 100vh;
+            background-image:
+                linear-gradient(rgba(3,12,45,0.30), rgba(3,12,45,0.50)),
+                url("/static/hero-bg.jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 15px 5%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        header h2 {
+            font-size: 28px;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 11px 20px;
+            border-radius: 30px;
+        }
+
+        .heading {
+            text-align: center;
+            margin: 30px auto 25px;
+        }
+
+        .heading h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .heading h1 span {
+            color: #38bdf8;
+        }
+
+        .heading p {
+            color: #dbeafe;
+            font-size: 17px;
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .tool-card {
+            text-decoration: none;
+            color: white;
+            background: rgba(10,35,85,0.80);
+            border: 1px solid rgba(100,180,255,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 22px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            background: rgba(25,65,140,0.90);
+            border-color: #38bdf8;
+        }
+
+        .icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .tool-card h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .tool-card p {
+            color: #dbeafe;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .explore {
+            color: #7de3ff;
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .tools {
+                grid-template-columns: 1fr;
+                max-width: 550px;
+            }
+
+            .heading h1 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            header h2 {
+                font-size: 22px;
+            }
+
+            .heading h1 {
+                font-size: 29px;
+            }
+
+            .tool-card {
+                padding: 23px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
+    <div class="page">
 
-<nav>
+        <header>
+            <h2>🎓 CareerAI</h2>
+            <a href="/" class="back-button">← Back to Home</a>
+        </header>
 
-    <div class="logo">CareerAI.</div>
+        <div class="heading">
+            <h1>Choose Your <span>Career Tool</span></h1>
+            <p>Select a tool to begin your career journey with AI.</p>
+        </div>
 
-    <div class="nav-links">
+        <section class="tools">
 
-        <a href="{{ url_for('home') }}">Home</a>
+            <a href="/resume-analyzer" class="tool-card">
+                <div class="icon">📄</div>
+                <h2>Resume Analyzer</h2>
+                <p>
+                    Upload your resume, analyze your strengths,
+                    and get insights to improve your profile.
+                </p>
+                <div class="explore">Analyze Resume →</div>
+            </a>
 
-        <a href="#features">Features</a>
+            <a href="/jobs" class="tool-card">
+                <div class="icon">💼</div>
+                <h2>Job Recommendation</h2>
+                <p>
+                    Discover job opportunities that match your
+                    skills, interests, and career goals.
+                </p>
+                <div class="explore">Find Jobs →</div>
+            </a>
 
-    </div>
+            <a href="/skill-gap" class="tool-card">
+                <div class="icon">📈</div>
+                <h2>Skill Gap Analysis</h2>
+                <p>
+                    Identify missing skills and discover what
+                    you need to learn for your dream career.
+                </p>
+                <div class="explore">Check Skills →</div>
+            </a>
 
-</nav>
-
-
-<!-- HERO SECTION -->
-
-<section class="hero">
-
-    <div class="tag">
-        ✨ EXPLORE YOUR FUTURE WITH AI
-    </div>
-
-    <h1>
-        Discover Our <span class="gradient-text">
-        AI-Powered Features
-        </span>
-    </h1>
-
-    <p>
-        Everything you need to build your dream career.
-        Analyze your resume, discover suitable job opportunities
-        and identify your missing skills with the power of
-        Artificial Intelligence.
-    </p>
-
-</section>
-
-
-<!-- FEATURE CARDS -->
-
-<section class="features" id="features">
-
-
-    <!-- CARD 1 -->
-
-    <div class="card">
-
-        <div class="icon">📄</div>
-
-        <h2>Resume Analyzer</h2>
-
-        <p>
-            Upload your resume and automatically detect
-            your technical skills. Discover your
-            professional strengths.
-        </p>
-
-        <a href="{{ url_for('resume') }}">
-            Explore Feature →
-        </a>
+        </section>
 
     </div>
-
-
-    <!-- CARD 2 -->
-
-    <div class="card">
-
-        <div class="icon">🤖</div>
-
-        <h2>Job Recommendation</h2>
-
-        <p>
-            Find suitable career opportunities based
-            on your technical skills and discover
-            your ideal career path.
-        </p>
-
-        <a href="{{ url_for('home') }}">
-            Explore Feature →
-        </a>
-
-    </div>
-
-
-    <!-- CARD 3 -->
-
-    <div class="card">
-
-        <div class="icon">🎯</div>
-
-        <h2>Skill Gap Analysis</h2>
-
-        <p>
-            Identify missing technical skills and
-            discover what you need to learn to
-            achieve your dream career.
-        </p>
-
-        <a href="{{ url_for('home') }}">
-            Explore Feature →
-        </a>
-
-    </div>
-
-
-</section>
-
-
-<!-- BOTTOM SECTION -->
-
-<section class="bottom">
-
-    <h2>
-        Ready to Build Your Future?
-    </h2>
-
-    <p>
-        Start your journey today with CareerAI.
-    </p>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-    © 2026 CareerAI. All Rights Reserved.
-
-</footer>
-
 
 </body>
-
 </html>
