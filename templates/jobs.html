@@ -1,0 +1,157 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - Job Recommendation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #06143b;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #38bdf8;
+            text-align: center;
+        }
+
+        form {
+            background: #102654;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        input {
+            width: 95%;
+            padding: 13px;
+            border-radius: 8px;
+            border: none;
+            margin: 12px 0;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .job {
+            background: #102654;
+            border: 1px solid #38bdf8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+
+        .job h2 {
+            color: #7dd3fc;
+        }
+
+        .apply {
+            display: inline-block;
+            background: #38bdf8;
+            color: #06143b;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .back {
+            color: #7dd3fc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a href="/get-started" class="back">← Back</a>
+
+    <h1>💼 CareerAI Job Finder</h1>
+    <p style="text-align:center">
+        Find real job opportunities based on your skills.
+    </p>
+
+    <form method="POST" action="/jobs">
+        <label>Enter your skills:</label>
+
+        <input
+            type="text"
+            name="skills"
+            placeholder="Python, AWS, Docker, SQL"
+            value="{{ searched_skills or '' }}"
+            required
+        >
+
+        <button type="submit">Find Jobs</button>
+    </form>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    {% if jobs %}
+        <h2>Job Results</h2>
+
+        {% for job in jobs %}
+            <div class="job">
+                <h2>{{ job.get('title', 'Job Title') }}</h2>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ job.get('company_name', 'Not available') }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ job.get('location', 'Not available') }}
+                </p>
+
+                <p>
+                    <strong>Source:</strong>
+                    {{ job.get('via', 'Google Jobs') }}
+                </p>
+
+                <p>
+                    {{ job.get('description', '')[:500] }}
+                </p>
+
+                {% if job.get('apply_options') %}
+                    <a class="apply"
+                       href="{{ job['apply_options'][0]['link'] }}"
+                       target="_blank">
+                       Apply Now
+                    </a>
+                {% elif job.get('share_link') %}
+                    <a class="apply"
+                       href="{{ job['share_link'] }}"
+                       target="_blank">
+                       View Job
+                    </a>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+    {% elif searched_skills %}
+        <p>No jobs found. Try different skills.</p>
+    {% endif %}
+
+</div>
+</body>
+</html>
+```
