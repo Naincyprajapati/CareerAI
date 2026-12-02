@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - Job Recommendation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: white;
+            background: #06143b;
+        }
+
+        .page {
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(3,12,45,0.55), rgba(3,12,45,0.70)),
+                url("/static/hero-bg.jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 20px 5%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        header h2 {
+            font-size: 27px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding: 10px 18px;
+            border-radius: 25px;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 850px;
+            margin: 45px auto 35px;
+        }
+
+        .tag {
+            color: #7dd3fc;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 18px 0;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(10,35,85,0.85);
+            border: 1px solid rgba(100,180,255,0.4);
+            border-radius: 18px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card h2 {
+            color: #7dd3fc;
+            margin-bottom: 18px;
+            font-size: 23px;
+        }
+
+        .card p {
+            color: #dbeafe;
+            line-height: 1.7;
+        }
+
+        .card ul {
+            padding-left: 22px;
+            color: #dbeafe;
+            line-height: 2;
+        }
+
+        .steps {
+            max-width: 1000px;
+            margin: 25px auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .step {
+            background: rgba(10,35,85,0.85);
+            border: 1px solid rgba(100,180,255,0.4);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .number {
+            color: #38bdf8;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #dbeafe;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .action {
+            text-align: center;
+            margin: 35px auto 15px;
+        }
+
+        .action p {
+            color: #dbeafe;
+            margin-bottom: 18px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #38bdf8;
+            color: #06143b;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #7dd3fc;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 700px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            header h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <header>
+        <h2>🎓 CareerAI</h2>
+        <a href="/get-started" class="back">← Back to Features</a>
+    </header>
+
+    <section class="hero">
+        <div class="tag">AI POWERED CAREER TOOL</div>
+
+        <h1>Find Jobs That <span>Match Your Skills</span></h1>
+
+        <p>
+            Explore job opportunities based on your skills and career interests.
+            CareerAI helps you discover relevant openings and take the next
+            step towards your career goals.
+        </p>
+    </section>
+
+    <section class="content">
+
+        <div class="card">
+            <h2>Why Use Job Recommendation?</h2>
+            <ul>
+                <li>Search jobs based on your skills.</li>
+                <li>Explore job opportunities across India.</li>
+                <li>View company and job details.</li>
+                <li>Find application links for available jobs.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Who Can Use This Feature?</h2>
+            <p>
+                Whether you are a student, fresher, or experienced
+                professional, you can enter your skills and explore
+                job opportunities relevant to your career interests.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="steps">
+
+        <div class="step">
+            <div class="number">01</div>
+            <h3>Enter Your Skills</h3>
+            <p>Enter skills such as Python, SQL, Java or other technologies.</p>
+        </div>
+
+        <div class="step">
+            <div class="number">02</div>
+            <h3>Find Matching Jobs</h3>
+            <p>Explore job listings related to the skills you entered.</p>
+        </div>
+
+        <div class="step">
+            <div class="number">03</div>
+            <h3>Explore & Apply</h3>
+            <p>View job details and visit the available application links.</p>
+        </div>
+
+    </section>
+
+    <div class="action">
+        <p>Ready to explore your next career opportunity?</p>
+        <a href="/jobs" class="button">Explore Jobs →</a>
+    </div>
+
+</div>
+</body>
+</html>

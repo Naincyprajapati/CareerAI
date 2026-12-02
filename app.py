@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
+print("SerpAPI Key Loaded:", bool(SERPAPI_KEY))
 def fetch_google_jobs(skills):
     params = {
         "engine": "google_jobs",
@@ -38,6 +39,11 @@ def home():
 @app.route("/get-started")
 def get_started():
     return render_template("features.html")
+
+
+@app.route("/job-recommendation")
+def job_recommendation():
+    return render_template("job_intro.html")
 
 
 @app.route("/jobs", methods=["GET", "POST"])
