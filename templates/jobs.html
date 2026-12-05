@@ -79,26 +79,48 @@
             margin-top: 10px;
         }
 
-        .back {
-    display: block;
-    text-align: right;
-    color: #7dd3fc;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
 
-.back:hover {
-    color: white;
-}
+        .logo{
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo h2 {
+            color: white;
+            font-size:27px;
+            cursor:pointer;
+        }
+
+        .back {
+            color:white;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding:10px 18px;
+            border-radius: 25px;
+        }
+
+        .back:hover {
+            color: white;
+        }
     </style>
 </head>
 
 <body>
 <div class="container">
 
-    <a href="/get-started" class="back">← Back</a>
+    <header class="top-bar">
+       <a href="/" class="logo">
+            <h2>🎓 CareerAI</h2>
+        </a>
+
+        <a href="/job-recommendation" class="back">← Back</a>
+    </header>
 
     <h1>💼 CareerAI Job Finder</h1>
     <p style="text-align:center">

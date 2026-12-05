@@ -85,6 +85,11 @@ def job_recommendation():
     return render_template("job_intro.html")
 
 
+@app.route("/how-it-works")
+def how_it_works():
+    return render_template("how_it_works.html")
+
+
 @app.route("/jobs", methods=["GET", "POST"])
 def jobs():
     if request.method == "POST":

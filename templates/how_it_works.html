@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works | CareerAI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(5, 20, 45, 0.82), rgba(5, 20, 45, 0.88)),
+                url("/static/hero-bg.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 25px 0 50px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 55px;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo h2 {
+            font-size: 25px;
+        }
+
+        .back-button {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding: 10px 18px;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #38bdf8;
+            color: #06213d;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .page-heading h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading p {
+            color: #dbeafe;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-radius: 18px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .step-number {
+            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+            background: #38bdf8;
+            color: #06213d;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .step-card h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: #dbeafe;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .note {
+            text-align: center;
+            margin-top: 35px;
+            color: #dbeafe;
+            line-height: 1.6;
+        }
+
+        .explore-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 28px;
+            background: #38bdf8;
+            color: #06213d;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .explore-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 650px) {
+            header {
+                margin-bottom: 40px;
+            }
+
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .step-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <a href="/" class="logo">
+                <h2>🎓 CareerAI</h2>
+            </a>
+
+            <a href="/" class="back-button">← Back to Home</a>
+        </header>
+
+        <section class="page-heading">
+            <h1>How CareerAI Works</h1>
+            <p>
+                Your journey towards a better career starts here.
+                Follow these simple steps to explore career opportunities
+                and improve your professional profile.
+            </p>
+        </section>
+
+        <section class="steps">
+
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h2>Choose Your Career Tool</h2>
+                <p>
+                    Visit the Features page and choose the tool you want
+                    to explore, such as Resume Analyzer, Job Recommendation
+                    or Skill Gap Analysis.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h2>Analyze Your Profile</h2>
+                <p>
+                    Use the Resume Analyzer to review your resume.
+                    You can also enter your skills in the Job Finder
+                    to discover relevant job opportunities.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h2>Explore Job Opportunities</h2>
+                <p>
+                    Search for job listings based on your skills.
+                    Explore available opportunities and visit the
+                    application links provided with the listings.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h2>Improve Your Career Profile</h2>
+                <p>
+                    Keep improving your resume and skills to prepare
+                    for future opportunities. Skill Gap Analysis is
+                    intended to help identify skills you may need to develop.
+                </p>
+            </div>
+
+        </section>
+
+        <div class="note">
+            <p>Ready to take the next step in your career journey?</p>
+            <a href="/get-started" class="explore-button">
+                Explore Features →
+            </a>
+        </div>
+
+    </div>
+</body>
+</html>

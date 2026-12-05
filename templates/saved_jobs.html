@@ -29,6 +29,7 @@
         }
 
         .subtitle {
+            clear:both;
             text-align: center;
             color: #cbd5e1;
             margin-bottom: 30px;
@@ -71,12 +72,36 @@
             border-radius: 12px;
         }
 
-        .back {
-            display: block;
-            float: right;
-            margin-top: 25px;
-            color: #93c5fd;
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .logo{
             text-decoration: none;
+            color: white;
+        }
+
+        .logo h2 {
+            color: white;
+            font-size:27px;
+            cursor:pointer;
+        }
+
+        .back {
+            float:right;
+            color:white;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding:10px 18px;
+            border-radius: 25px;
+            margin-bottom: 15px;
+        }
+
+        .back:hover {
+            color: white;
         }
     </style>
 </head>
@@ -85,8 +110,15 @@
 
 <div class="container">
 
+    <header class="top-bar">
+       <a href="/" class="logo">
+            <h2>🎓 CareerAI</h2>
+        </a>
+
+        <a href="/jobs" class="back">← Back</a>
+    </header>
+
     <h1>🔖 My Saved Jobs</h1>
-    <a href="/jobs" class="back">← Back to Job Finder</a>
     <p class="subtitle">Your favourite job opportunities in one place.</p>
 
     {% if jobs %}

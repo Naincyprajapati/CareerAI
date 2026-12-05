@@ -43,6 +43,16 @@
             color: white;
         }
 
+        .logo {
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo h2 {
+            color: white;
+            cursor:pointer;
+        }
+
         nav a {
             text-decoration: none;
             color: white;
@@ -187,69 +197,69 @@
         }
         /* COMPACT DESKTOP HOME PAGE */
 
-@media (min-width: 901px) {
+        @media (min-width: 901px) {
+            .hero {
+                min-height: 100vh;
+                padding: 0 4% 20px;
+            }
 
-    .hero {
-        min-height: 100vh;
-        padding: 0 4% 20px;
-    }
+            header {
+                padding: 14px 0;
+            }
 
-    header {
-        padding: 14px 0;
-    }
+            .hero-content {
+                padding-top: 35px;
+            }
+        }
 
-    .hero-content {
-        padding-top: 35px;
-    }
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
 
-    .hero-content h1 {
-        font-size: 48px;
-        margin-bottom: 15px;
-    }
+        .hero-content p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
 
-    .hero-content p {
-        font-size: 16px;
-        line-height: 1.5;
-    }
+        .badge {
+            margin-bottom: 15px;
+            padding: 9px 16px;
+        }
 
-    .badge {
-        margin-bottom: 15px;
-        padding: 9px 16px;
-    }
+        .hero-buttons {
+            margin-top: 20px;
+        }
 
-    .hero-buttons {
-        margin-top: 20px;
-    }
+        .primary-button,
+        .secondary-button {
+            padding: 12px 22px;
+        }
 
-    .primary-button,
-    .secondary-button {
-        padding: 12px 22px;
-    }
+        .features {
+            margin-top: 30px;
+            gap: 16px;
+        }
 
-    .features {
-        margin-top: 30px;
-        gap: 16px;
-    }
+        .card {
+            padding: 18px;
+        }
 
-    .card {
-        padding: 18px;
-    }
+        .card-icon {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
 
-    .card-icon {
-        font-size: 26px;
-        margin-bottom: 10px;
-    }
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
 
-    .card h3 {
-        font-size: 19px;
-        margin-bottom: 8px;
-    }
+        .card p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-    .card p {
-        font-size: 14px;
-        line-height: 1.5;
-    }
-}
     </style>
 </head>
 
@@ -259,12 +269,14 @@
 
         <!-- NAVBAR -->
         <header>
-            <h2>🎓 CareerAI</h2>
+            <a href="/"class="logo">
+                <h2>🎓 CareerAI</h2>
+            </a>
 
             <nav>
                 <a href="/">Home</a>
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How It Works</a>
+                <a href="/get-started">Features</a>
+                <a href="/how-it-works">How It Works</a>
                 <a href="/jobs">Explore Jobs</a>
             </nav>
 
@@ -294,16 +306,12 @@
                     Get Started →
                 </a>
 
-                <a href="#features" class="secondary-button">
+                <a href="/get-started" class="secondary-button">
                     ▦ Explore Features
                 </a>
             </div>
 
         </div>
-
-    
-
-        </section>
 
     </section>
 
