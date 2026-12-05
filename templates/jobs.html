@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +8,19 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #06143b;
+            background:
+              linear-gradient(rgba(3, 10, 35, 0.82), rgba(3, 10, 35, 0.88)),
+              url("{{ url_for('static', filename='hero-bg.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             color: white;
+            margin: 0;
             padding: 30px;
-        }
+            min-height: 100vh;
+            box-sizing: border-box;
+      }
 
         .container {
             max-width: 900px;
@@ -71,9 +80,18 @@
         }
 
         .back {
-            color: #7dd3fc;
-            text-decoration: none;
-        }
+    display: block;
+    text-align: right;
+    color: #7dd3fc;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.back:hover {
+    color: white;
+}
     </style>
 </head>
 
@@ -90,14 +108,24 @@
     <form method="POST" action="/jobs">
         <label>Enter your skills:</label>
 
+        <!--Skills Input-->
         <input
             type="text"
             name="skills"
-            placeholder="Python, AWS, Docker, SQL"
+            placeholder="Enter your skills (e.g. Python,Java SQL)"
             value="{{ searched_skills or '' }}"
             required
         >
 
+        <!--Preferred City Input-->
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter your preferred city (e.g. Lucknow, Delhi, Mumbai)"
+            value="{{ searched_city or '' }}"
+        >
+        
+        <!--Find Jobs Button-->
         <button type="submit">Find Jobs</button>
     </form>
 
@@ -144,6 +172,33 @@
                        View Job
                     </a>
                 {% endif %}
+               
+                <form method="POST" action="/save-job">
+
+    <input type="hidden" name="title"
+           value="{{ job.title }}">
+
+    <input type="hidden" name="company"
+           value="{{ job.company_name }}">
+
+    <input type="hidden" name="location"
+           value="{{ job.location }}">
+
+    <input type="hidden" name="via"
+           value="{{ job.via }}">
+
+    <input type="hidden" name="description"
+           value="{{ job.description }}">
+
+    <input type="hidden" name="apply_link"
+           value="{{ job.apply_options[0].link if job.apply_options else '' }}">
+
+    <input type="hidden" name="share_link"
+           value="{{ job.share_link }}">
+
+    <button type="submit">🔖 Save Job</button>
+
+</form>
             </div>
         {% endfor %}
 
@@ -154,4 +209,3 @@
 </div>
 </body>
 </html>
-```
