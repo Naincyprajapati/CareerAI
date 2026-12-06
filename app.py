@@ -1,11 +1,15 @@
+import pickle
+import sqlite3
 from flask import Flask, render_template, request, redirect, url_for, session
 import requests
 import os
+import uuid
+from pypdf import PdfReader
 from dotenv import load_dotenv
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-def fetch_google_jobs(skills):
+def fetch_google_jobs(skills,city=""):
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
