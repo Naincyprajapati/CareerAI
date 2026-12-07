@@ -1,103 +1,12 @@
-from flask import Flask, render_template, request, session, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, session
 import requests
 import os
-import pickle
-import sqlite3
-import uuid
-with open("career_model.pkl", "rb") as file:
-    ml_model = pickle.load(file)
-
-from PyPDF2 import PdfReader
 from dotenv import load_dotenv
 
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-print("API KEY LOADED:", bool(SERPAPI_KEY))
-
-
-# Required Skills for Each Job Role
-
-job_skills = {
-
-    "Python Developer": [
-        "Python", "Flask", "Django",
-        "REST API", "SQL", "Git"
-    ],
-
-    "Java Developer": [
-        "Java", "Spring Boot", "SQL",
-        "OOP", "Hibernate", "REST API"
-    ],
-
-    "C++ Developer": [
-        "C++", "OOP", "Git", "SQL"
-    ],
-
-    "Software Developer": [
-        "Python", "Java", "C++",
-        "SQL", "Git", "OOP"
-    ],
-
-    "Web Developer": [
-        "HTML", "CSS", "JavaScript",
-        "React", "Bootstrap"
-    ],
-
-    "Frontend Developer": [
-        "HTML", "CSS", "JavaScript",
-        "React", "Bootstrap"
-    ],
-
-    "Backend Developer": [
-        "Python", "Flask", "Django",
-        "REST API", "SQL", "Git"
-    ],
-
-    "Full Stack Developer": [
-        "HTML", "CSS", "JavaScript",
-        "Python", "SQL", "Git", "REST API"
-    ],
-
-    "Data Analyst": [
-        "Python", "SQL", "Pandas",
-        "Excel", "Power BI", "Statistics"
-    ],
-
-    "Data Engineer": [
-        "Python", "SQL", "Pandas",
-        "AWS", "Docker", "Linux"
-    ],
-
-    "Machine Learning Engineer": [
-        "Python", "Machine Learning",
-        "TensorFlow", "Deep Learning",
-        "NLP", "Scikit-learn", "Pandas"
-    ],
-
-    "AI Engineer": [
-        "Python", "Machine Learning",
-        "Deep Learning", "NLP",
-        "TensorFlow", "Neural Networks"
-    ],
-
-    "Cloud Engineer": [
-        "AWS", "Docker", "Linux",
-        "EC2", "S3"
-    ],
-
-    "DevOps Engineer": [
-        "Docker", "Kubernetes", "AWS",
-        "Git", "Linux", "Jenkins"
-    ],
-
-    "Cloud Support Engineer": [
-        "AWS", "Linux", "EC2", "S3", "Git"
-    ]
-
-}
-
-def fetch_google_jobs(skills,city):
+def fetch_google_jobs(skills):
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
