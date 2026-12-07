@@ -1,11 +1,103 @@
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, session, redirect, url_for
 import requests
 import os
+import pickle
+import sqlite3
+import uuid
+with open("career_model.pkl", "rb") as file:
+    ml_model = pickle.load(file)
+
+from PyPDF2 import PdfReader
 from dotenv import load_dotenv
+
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-def fetch_google_jobs(skills):
+print("API KEY LOADED:", bool(SERPAPI_KEY))
+
+
+# Required Skills for Each Job Role
+
+job_skills = {
+
+    "Python Developer": [
+        "Python", "Flask", "Django",
+        "REST API", "SQL", "Git"
+    ],
+
+    "Java Developer": [
+        "Java", "Spring Boot", "SQL",
+        "OOP", "Hibernate", "REST API"
+    ],
+
+    "C++ Developer": [
+        "C++", "OOP", "Git", "SQL"
+    ],
+
+    "Software Developer": [
+        "Python", "Java", "C++",
+        "SQL", "Git", "OOP"
+    ],
+
+    "Web Developer": [
+        "HTML", "CSS", "JavaScript",
+        "React", "Bootstrap"
+    ],
+
+    "Frontend Developer": [
+        "HTML", "CSS", "JavaScript",
+        "React", "Bootstrap"
+    ],
+
+    "Backend Developer": [
+        "Python", "Flask", "Django",
+        "REST API", "SQL", "Git"
+    ],
+
+    "Full Stack Developer": [
+        "HTML", "CSS", "JavaScript",
+        "Python", "SQL", "Git", "REST API"
+    ],
+
+    "Data Analyst": [
+        "Python", "SQL", "Pandas",
+        "Excel", "Power BI", "Statistics"
+    ],
+
+    "Data Engineer": [
+        "Python", "SQL", "Pandas",
+        "AWS", "Docker", "Linux"
+    ],
+
+    "Machine Learning Engineer": [
+        "Python", "Machine Learning",
+        "TensorFlow", "Deep Learning",
+        "NLP", "Scikit-learn", "Pandas"
+    ],
+
+    "AI Engineer": [
+        "Python", "Machine Learning",
+        "Deep Learning", "NLP",
+        "TensorFlow", "Neural Networks"
+    ],
+
+    "Cloud Engineer": [
+        "AWS", "Docker", "Linux",
+        "EC2", "S3"
+    ],
+
+    "DevOps Engineer": [
+        "Docker", "Kubernetes", "AWS",
+        "Git", "Linux", "Jenkins"
+    ],
+
+    "Cloud Support Engineer": [
+        "AWS", "Linux", "EC2", "S3", "Git"
+    ]
+
+}
+
+def fetch_google_jobs(skills,city):
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
@@ -17,16 +109,29 @@ def fetch_google_jobs(skills):
         response = requests.get(
             "https://serpapi.com/search.json",
             params=params,
-            timeout=20
+            timeout=30
         )
 
+        print("API STATUS:", response.status_code)
+
         response.raise_for_status()
+
         data = response.json()
 
-        return data.get("jobs_results", [])
+        print("API RESPONSE:", data)
+
+        if "error" in data:
+            print("SERPAPI ERROR:", data["error"])
+            return []
+
+        jobs = data.get("jobs_results", [])
+
+        print("TOTAL JOBS FOUND:", len(jobs))
+
+        return jobs
 
     except requests.RequestException as e:
-        print("Google Jobs API Error:", e)
+        print("GOOGLE JOBS ERROR:", e)
         return []
 
 app = Flask(__name__)
@@ -92,6 +197,7 @@ def how_it_works():
 
 @app.route("/jobs", methods=["GET", "POST"])
 def jobs():
+    print("JOBS ROUTE HIT:", request.method)
     if request.method == "POST":
         skills = request.form.get("skills", "").strip()
         city = request.form.get("city", "").strip()
@@ -105,6 +211,8 @@ def jobs():
             )
 
         jobs_list = fetch_google_jobs(skills, city)
+        print("SEARCHED SKILLS:", skills)
+        print("JOBS RECEIVED:", len(jobs_list))
 
         return render_template(
             "jobs.html",
@@ -203,46 +311,28 @@ def resume_analyzer():
                 resume_text += page.extract_text() or ""
 
             if not resume_text.strip():
-                return "No readable text found in PDF"
+                return render_template(
+                "resume.html",
+                 error="No readable text found in PDF. Please upload a readable PDF."
+    )
+
 
             print("Resume Text:", resume_text)
 
             # Step 3: Detect Skills
+
             skill_list = [
-    "Python",
-    "Java",
-    "C++",
-    "SQL",
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "Flask",
-    "Django",
-    "Machine Learning",
-    "Data Analysis",
-    "Excel",
-    "Power BI",
-    "AWS",
-    "Git",
-    "Pandas",
-    "TensorFlow",
-    "Deep Learning",
-    "NLP",
-    "Scikit-learn",
-    "Statistics",
-    "Tableau",
-    "Spring Boot",
-    "OOP",
-    "Hibernate",
-    "REST API",
-    "Docker",
-    "Linux",
-    "Kubernetes",
-    "Jenkins",
-    "EC2",
-    "S3",
-    "React",
-    "Bootstrap",
+    "Python", "Java", "C++", "SQL",
+    "HTML", "CSS", "JavaScript",
+    "Flask", "Django", "Machine Learning",
+    "Data Analysis", "Excel", "Power BI",
+    "AWS", "Git", "Pandas",
+    "TensorFlow", "Deep Learning", "NLP",
+    "Scikit-learn", "Statistics", "Tableau",
+    "Spring Boot", "OOP", "Hibernate",
+    "REST API", "Docker", "Linux",
+    "Kubernetes", "Jenkins", "EC2",
+    "S3", "React", "Bootstrap",
     "Neural Networks"
 ]
 
@@ -250,62 +340,67 @@ def resume_analyzer():
 
             for skill in skill_list:
              if skill.lower() in resume_text.lower():
-                detected_skills.append(skill)
+              detected_skills.append(skill)
 
-         # ML Job Role Prediction
+
+# Step 4: ML Job Role Prediction
+
             predicted_role = None
             job_recommendations = []
- 
+
             if detected_skills:
 
-               skills_text = " ".join(detected_skills)
+                skills_text = " ".join(detected_skills)
 
-         # Existing ML Prediction
-            predicted_role = ml_model.predict([skills_text])[0]
+    # ML Model Prediction
+                predicted_role = ml_model.predict([skills_text])[0]
 
-         # Convert detected skills into lowercase
-            detected_lower = [
-        s.lower() for s in detected_skills
+    # Convert detected skills to lowercase
+                detected_lower = [
+        skill.lower() for skill in detected_skills
     ]
 
-         # Multiple Job Recommendations
+    # Calculate Career Matches 
             for role, required_skills in job_skills.items():
 
-             matched_skills = [
+               matched_skills = [
             skill for skill in required_skills
             if skill.lower() in detected_lower
         ]
 
-            missing_skills = [
+               missing_skills = [
             skill for skill in required_skills
             if skill.lower() not in detected_lower
         ]
 
-            if required_skills:
+               match_percentage = round(
+            (len(matched_skills) / len(required_skills)) * 100,
+            2
+        )
 
-             match_percentage = round(
-                len(matched_skills) / len(required_skills) * 100,
-                2
-            )
+               job_recommendations.append({
 
-            job_recommendations.append({
-                "role": role,
-                "match_percentage": match_percentage,
-                "matched_skills": matched_skills,
-                "missing_skills": missing_skills
-            })
+            "role": role,
 
-          # Highest matching jobs first
-            job_recommendations.sort(
+            "match_percentage": match_percentage,
+
+            "matched_skills": matched_skills,
+
+            "missing_skills": missing_skills,
+
+            "is_predicted": role == predicted_role
+
+        })
+
+    # Sort by skill match percentage
+               job_recommendations.sort(
         key=lambda x: x["match_percentage"],
         reverse=True
     )
 
-          # Show top 6 jobs
-            job_recommendations = job_recommendations[:6]
 
+# Step 5: Display Result
 
-         # Show Result
             return render_template(
     "resume_result.html",
     skills=detected_skills,

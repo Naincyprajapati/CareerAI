@@ -173,7 +173,59 @@
                 padding: 20px;
             }
         }
+/* Career Matches Table Styling */
 
+.career-section {
+    width: 100%;
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+.career-section table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    table-layout: fixed;
+}
+
+.career-section th,
+.career-section td {
+    padding: 12px 18px;
+    text-align: left;
+    font-size: 15px;
+}
+
+.career-section th:nth-child(1),
+.career-section td:nth-child(1) {
+    width: 40%;
+}
+
+.career-section th:nth-child(2),
+.career-section td:nth-child(2) {
+    width: 30%;
+}
+
+.career-section th:nth-child(3),
+.career-section td:nth-child(3) {
+    width: 30%;
+}
+
+.career-section th {
+    color: #8edfff;
+    font-size: 16px;
+}
+
+.career-section tbody tr {
+    background: rgba(255,255,255,0.05);
+}
+
+.career-section tbody td:first-child {
+    border-radius: 8px 0 0 8px;
+}
+
+.career-section tbody td:last-child {
+    border-radius: 0 8px 8px 0;
+}
     </style>
 
 </head>
@@ -300,38 +352,6 @@
 
 <div class="section">
 
-    <h2>🤖 Career Predicted</h2>
-
-    <p style="color:#aaa; margin-bottom:20px;">
-        Based on your resume skills, our ML model predicts
-        the most suitable job role for you.
-    </p>
-
-
-    {% if predicted_role %}
-
-        <div class="card">
-
-            <h3>🎯 Recommended Job Role</h3>
-
-            <div class="number" style="font-size:28px;">
-                {{ predicted_role }}
-            </div>
-
-            <p style="color:#aaa; margin-top:12px;">
-                Predicted using TF-IDF and Logistic Regression.
-            </p>
-
-        </div>
-
-    {% else %}
-
-        <div class="empty">
-            No career prediction available.
-            Please upload a resume with technical skills.
-        </div>
-
-    {% endif %}
     <!-- Multiple Job Recommendations -->
 
 <div class="career-section">

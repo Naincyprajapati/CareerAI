@@ -30,14 +30,23 @@
         h1 {
             color: #38bdf8;
             text-align: center;
-        }
+        } 
 
         form {
-            background: #102654;
-            padding: 25px;
-            border-radius: 15px;
-            margin: 25px 0;
-        }
+             background: #102654;
+             padding: 25px;
+             border-radius: 15px;
+             margin: 25px 0;
+}
+
+     /* Save Job Form */
+        .job form {
+             display: inline-block;
+             background: transparent;
+             padding: 0;
+             margin: 8px 0 0 8px;
+             vertical-align: middle;
+}
 
         input {
             width: 95%;
@@ -108,6 +117,22 @@
         .back:hover {
             color: white;
         }
+        .job-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.job-actions form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.job-actions button {
+    margin: 0;
+}
     </style>
 </head>
 
@@ -181,46 +206,37 @@
                     {{ job.get('description', '')[:500] }}
                 </p>
 
-                {% if job.get('apply_options') %}
-                    <a class="apply"
-                       href="{{ job['apply_options'][0]['link'] }}"
-                       target="_blank">
-                       Apply Now
-                    </a>
-                {% elif job.get('share_link') %}
-                    <a class="apply"
-                       href="{{ job['share_link'] }}"
-                       target="_blank">
-                       View Job
-                    </a>
-                {% endif %}
-               
-                <form method="POST" action="/save-job">
+                <div class="job-actions">
 
-    <input type="hidden" name="title"
-           value="{{ job.title }}">
+    {% if job.get('apply_options') %}
+        <a class="apply"
+           href="{{ job['apply_options'][0]['link'] }}"
+           target="_blank">
+           Apply Now
+        </a>
+    {% elif job.get('share_link') %}
+        <a class="apply"
+           href="{{ job['share_link'] }}"
+           target="_blank">
+           View Job
+        </a>
+    {% endif %}
 
-    <input type="hidden" name="company"
-           value="{{ job.company_name }}">
+    <form method="POST" action="/save-job">
 
-    <input type="hidden" name="location"
-           value="{{ job.location }}">
+        <input type="hidden" name="title" value="{{ job.title }}">
+        <input type="hidden" name="company" value="{{ job.company_name }}">
+        <input type="hidden" name="location" value="{{ job.location }}">
+        <input type="hidden" name="via" value="{{ job.via }}">
+        <input type="hidden" name="description" value="{{ job.description }}">
+        <input type="hidden" name="apply_link" value="{{ job.apply_options[0].link if job.apply_options else '' }}">
+        <input type="hidden" name="share_link" value="{{ job.share_link }}">
 
-    <input type="hidden" name="via"
-           value="{{ job.via }}">
+        <button type="submit">🔖 Save Job</button>
 
-    <input type="hidden" name="description"
-           value="{{ job.description }}">
+    </form>
 
-    <input type="hidden" name="apply_link"
-           value="{{ job.apply_options[0].link if job.apply_options else '' }}">
-
-    <input type="hidden" name="share_link"
-           value="{{ job.share_link }}">
-
-    <button type="submit">🔖 Save Job</button>
-
-</form>
+</div>
             </div>
         {% endfor %}
 

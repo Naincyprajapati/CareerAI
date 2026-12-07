@@ -15,10 +15,18 @@
         }
 
         body {
-            background: linear-gradient(135deg, #0f172a, #1e3a8a, #312e81);
-            min-height: 100vh;
-            color: white;
-        }
+    background:
+        linear-gradient(rgba(15, 23, 42, 0.55), rgba(30, 58, 138, 0.55)),
+        url('/static/hero-bg.jpeg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+    color: white;
+}
 
         nav {
             display: flex;
@@ -33,10 +41,19 @@
         }
 
         nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 16px;
-        }
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 22px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: #60a5fa;
+}
 
         .container {
             max-width: 850px;
@@ -106,6 +123,16 @@
             transform: scale(1.03);
             background: linear-gradient(90deg, #3b82f6, #8b5cf6);
         }
+        .error-message {
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.12);
+    border: 1px solid #ff4d4d;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
 
         .note {
             font-size: 13px;
@@ -131,11 +158,11 @@
 </head>
 
 <body>
-
     <nav>
-        <h2>CareerAI</h2>
-        <a href="/get-started">← Back</a>
-    </nav>
+    <h2>CareerAI</h2>
+    <a href="/get-started" class="back-btn">← Back</a>
+</nav>
+</body>
 
     <div class="container">
 
@@ -171,6 +198,11 @@
                 <button type="submit" class="analyze-button">
                     ✨ Analyze Resume
                 </button>
+                {% if error %}
+                   <div class="error-message">
+                   {{ error }}
+                 </div>
+                {% endif %}
 
             </form>
 
