@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerAI Skill Gap Analysis</title>
+
+<style>
+body {
+    
+    
+    padding: 0px;
+    padding: 0%;
+
+    font-family: Arial, sans-serif;
+            color:white;
+            background: #06143b;
+}
+
+.container {
+    background:  #0756a5;
+    max-width: 600px;
+    margin: auto;
+    padding: 50px;
+    border-radius: 15px;
+     
+}
+
+h1 {
+    text-align: center;
+    color: white;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    box-sizing: border-box;
+    border-radius: 6px;
+}
+
+button {
+    
+    background: linear-gradient(90deg, #4c6fff, #b44cff);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+   
+.back {
+            color: white;
+            text-decoration: none;
+           
+            padding: 10px 10px;
+            border-radius: 25px;
+        }
+        .page {
+            min-height: 100vh;
+            background-image:
+                linear-gradient(rgba(3,12,45,0.55), rgba(3,12,45,0.70)),
+                url("/static/hero-bg.jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 30px 50px;
+        }
+
+.back-button {
+            text-decoration:none;
+            color: white;
+            border: 1px solid #38bdf8;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-left: 410px;
+            margin-top: 30px;
+            
+        }
+.result {
+   background: rgb(from color r g b);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.success { color: green; }
+.danger { color: red; }
+</style>
+</head>
+
+<body>
+<div class="page">
+<div class="container">
+<nav>
+         
+         <a href="/skill-gap" class="tool-card"></a>
+        <a href="/get-started" class="back">← Back to Features</a>
+         <header>
+        
+            <a href="/" class="back-button">← Back to Home</a>
+        </header>
+
+    </nav>
+<h1>🎓CareerAI</h1>
+<h2>Skill Gap Analysis</h2>
+
+<form action="/skill-gap" method="POST">
+<label>Name</label>
+
+<input type="text"
+name="name">
+
+<label>Enter Your Skills:</label>
+
+<input type="text"
+name="skills"
+placeholder="Python, HTML, CSS"
+required>
+
+
+
+<label for="role">Select Your Dream Career</label>
+
+<select id="role" name="role" required>
+    <option value="">-- Select Career Role --</option>
+
+    <option value="Python Developer">Python Developer</option>
+
+    <option value="Web Developer">Web Developer</option>
+
+    <option value="Data Analyst">Data Analyst</option>
+
+    <option value="Machine Learning Engineer">
+        Machine Learning Engineer
+    </option>
+
+    <option value="Full Stack Developer">
+        Full Stack Developer
+    </option>
+</select>
+
+<button type="submit">Analyze Skills</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<h2>Analysis Result</h2>
+
+<h3>Career: {{ result.career }}</h3>
+
+<h2>Skill Match: {{ result.percentage }}%</h2>
+
+<h3 class="success">Matched Skills</h3>
+
+{% for skill in result.matched %}
+<p>✔ {{ skill }}</p>
+{% else %}
+<p>No matching skills.</p>
+{% endfor %}
+
+<h3 class="danger">Missing Skills</h3>
+
+{% for skill in result.missing %}
+<p>✘ {{ skill }}</p>
+{% else %}
+<p>All skills matched!</p>
+{% endfor %}
+
+<h3>Learning Roadmap</h3>
+
+{% for skill in result.missing %}
+<p>📚 Learn {{ skill }}</p>
+{% endfor %}
+
+</div>
+{% endif %}
+</div>
+</div>
+</body>
+</html>
