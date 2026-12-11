@@ -92,6 +92,90 @@ def home():
 @app.route("/get-started")
 def get_started():
     return render_template("features.html")
+@app.route("/skill-gap", methods=["GET", "POST"])
+def skill_gap():
+
+    if request.method == "POST":
+
+        name = request.form.get("name", "").strip()
+        skills = request.form.get("skills", "").strip()
+        role = request.form.get("role", "").strip()
+
+        if not skills:
+            return render_template(
+                "skill_gap.html",
+                error="Please enter your skills."
+            )
+
+        # First step: Search Google career roles
+        if not role:
+
+            career_roles = fetch_career_roles(skills)
+
+            return render_template(
+                "skill_gap.html",
+                career_roles=career_roles,
+                name=name,
+                skills=skills
+            )
+
+        # Second step: Analyze selected career
+        required = career_skills.get(role)
+
+        if required is None:
+            return render_template(
+                "skill_gap.html",
+                error="This career role is not supported for analysis yet.",
+                career_roles=fetch_career_roles(skills),
+                name=name,
+                skills=skills
+            )
+
+        user_skills = [
+            s.strip().lower()
+            for s in skills.split(",")
+            if s.strip()
+        ]
+
+        matched = [
+            s for s in required
+            if s.lower() in user_skills
+        ]
+
+        missing = [
+            s for s in required
+            if s.lower() not in user_skills
+        ]
+
+        percentage = round(
+            len(matched) / len(required) * 100
+        ) if required else 0
+
+        recommendation = (
+            "You should learn: " + ", ".join(missing)
+            if missing else
+            "Congratulations! You have all required skills."
+        )
+
+        result = {
+            "name": name,
+            "role": role,
+            "career": role,
+            "percentage": percentage,
+            "matched": matched,
+            "missing": missing,
+            "recommendation": recommendation
+        }
+
+        return render_template(
+            "skill_result.html",
+            result=result
+        )
+
+    return render_template(
+        "skill_gap.html",
+        career_roles=[]
+    )
 
 
 @app.route("/job-recommendation")
