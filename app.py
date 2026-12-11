@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session
+import pickle
+import sqlite3
 import requests
 import os
 from dotenv import load_dotenv
