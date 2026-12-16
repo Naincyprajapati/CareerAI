@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Analysis Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+     background-image:
+                linear-gradient(rgba(3,12,45,0.55), rgba(3,12,45,0.70)),
+                url("/static/hero-bg.jpeg");
+            
+            margin: 0px;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: paleturquoise;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #263c78;
+        }
+
+        h2 {
+            color: #263c78;
+            margin-top: 25px;
+        }
+
+        .percentage {
+            text-align: center;
+            font-size: 40px;
+            color: #16a36a;
+            font-weight: bold;
+        }
+
+        .progress {
+            background: #ddd;
+            width: 100%;
+            height: 20px;
+          accent-color:#16a36a;
+        }
+
+        .bar {
+            background: #16a36a;
+            height: 100%;
+        }
+
+        .matched {
+            color:#16a36a;;
+        }
+
+        .missing {
+            color: #dc3545;
+        }
+
+        li {
+            color:#ddd !important;
+            margin: 10px 0;
+        }
+
+        .recommendation {
+            background:#ffffff;
+            color:#263c78;
+            border-left: 5px solid #FFD166;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.6;
+           font-size: 17px;
+           font-weight: 600;
+        }
+        
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: linear-gradient(90deg, #4c6fff, #b44cff);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Skill Gap Analysis Result</h1>
+
+    {% if result %}
+
+        <h2>Hello, {{ result.name }}!</h2>
+
+        <p>
+            Your Dream Career:
+            <strong>{{ result.role }}</strong>
+        </p>
+
+        <h2>Your Skill Match</h2>
+
+        <div class="percentage">
+            {{ result.percentage }}%
+        </div>
+
+        <progress class="progress"
+        value="{{ result.percentage}}"
+        max="100">
+        </progress>   
+        </div>
+
+        <h2 class="matched">Skills You Already Have</h2>
+
+        {% if result.matched %}
+            <ul>
+                {% for skill in result.matched %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No matching skills found.</p>
+        {% endif %}
+
+        <h2 class="missing">Skills You Need to Learn</h2>
+
+        {% if result.missing %}
+            <ul>
+                {% for skill in result.missing %}
+                    <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Great! You have all the required skills.</p>
+        {% endif %}
+
+        <h2 style="color: #ffd166 !important;">Our Recommendation</h2>
+
+        <div class="recommendation">
+            {{ result.recommendation }}
+        </div>
+
+    {% else %}
+
+        <h2>No Result Available</h2>
+        <p>Please submit your skills first.</p>
+
+    {% endif %}
+
+    <a href="/skill-gap" class="back">
+        Analyze Again
+    </a>
+
+</div>
+
+</body>
+</html>
