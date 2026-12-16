@@ -1,12 +1,16 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import requests
 import os
+import pickle
+import sqlite3
+import uuid
 from dotenv import load_dotenv
+from PyPDF2 import PdfReader
 
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-def fetch_google_jobs(skills):
+def fetch_google_jobs(skills,city=""):
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
@@ -251,8 +255,86 @@ def resume_analyzer():
              if skill.lower() in resume_text.lower():
               detected_skills.append(skill)
 
+     # Job Skills Database
 
-# Step 4: ML Job Role Prediction
+            job_skills = {
+
+                "Software Developer": [
+                    "Python", "Java", "C++", "SQL", "OOP",
+                    "Git"
+                ],
+
+                "C++ Developer": [
+                    "C++", "OOP", "SQL", "Git"
+                ],
+
+                "Cloud Support Engineer": [
+                    "AWS", "Linux", "SQL", "Git", "EC2"
+                ],
+
+                "Full Stack Developer": [
+                    "HTML", "CSS", "JavaScript",
+                    "Python", "SQL", "React"
+                ],
+
+                "Python Developer": [
+                    "Python", "SQL", "Flask", "Django"
+                ],
+
+                "Backend Developer": [
+                    "Python", "SQL", "Flask",
+                    "REST API", "Git"
+                ],
+
+                "Data Engineer": [
+                    "Python", "SQL", "AWS",
+                    "Pandas", "Linux"
+                ],
+
+                "Cloud Engineer": [
+                    "AWS", "Linux", "Docker",
+                    "Kubernetes", "EC2"
+                ],
+
+                "Java Developer": [
+                    "Java", "OOP", "SQL",
+                    "Spring Boot", "Hibernate"
+                ],
+
+                "Data Analyst": [
+                    "Python", "SQL", "Excel",
+                    "Power BI", "Statistics"
+                ],
+
+                "AI Engineer": [
+                    "Python", "Machine Learning",
+                    "Deep Learning", "NLP"
+                ],
+
+                "DevOps Engineer": [
+                    "Linux", "Docker", "Jenkins",
+                    "Kubernetes", "AWS"
+                ],
+
+                "Machine Learning Engineer": [
+                    "Python", "Machine Learning",
+                    "Pandas", "TensorFlow",
+                    "Scikit-learn", "Deep Learning", "NLP"
+                ],
+
+                "Web Developer": [
+                    "HTML", "CSS", "JavaScript",
+                    "Bootstrap", "Flask"
+                ],
+
+                "Frontend Developer": [
+                    "HTML", "CSS", "JavaScript",
+                    "React", "Bootstrap"
+                ]
+            }
+
+
+            # Step 4: ML Job Role Prediction
 
             predicted_role = None
             job_recommendations = []
@@ -261,61 +343,65 @@ def resume_analyzer():
 
                 skills_text = " ".join(detected_skills)
 
-    # ML Model Prediction
                 predicted_role = ml_model.predict([skills_text])[0]
 
-    # Convert detected skills to lowercase
                 detected_lower = [
-        skill.lower() for skill in detected_skills
-    ]
+                    skill.lower() for skill in detected_skills
+                ]
 
-    # Calculate Career Matches 
-            for role, required_skills in job_skills.items():
+                # Calculate Career Matches
 
-               matched_skills = [
-            skill for skill in required_skills
-            if skill.lower() in detected_lower
-        ]
+                for role, required_skills in job_skills.items():
 
-               missing_skills = [
-            skill for skill in required_skills
-            if skill.lower() not in detected_lower
-        ]
+                    matched_skills = [
+                        skill for skill in required_skills
+                        if skill.lower() in detected_lower
+                    ]
 
-               match_percentage = round(
-            (len(matched_skills) / len(required_skills)) * 100,
-            2
-        )
+                    missing_skills = [
+                        skill for skill in required_skills
+                        if skill.lower() not in detected_lower
+                    ]
 
-               job_recommendations.append({
+                    match_percentage = round(
+                        (len(matched_skills) / len(required_skills)) * 100,
+                        2
+                    )
 
-            "role": role,
+                    if match_percentage > 0:
 
-            "match_percentage": match_percentage,
+                        job_recommendations.append({
 
-            "matched_skills": matched_skills,
+                            "role": role,
 
-            "missing_skills": missing_skills,
+                            "match_percentage": match_percentage,
 
-            "is_predicted": role == predicted_role
+                            "matched_skills": matched_skills,
 
-        })
+                            "missing_skills": missing_skills,
 
-    # Sort by skill match percentage
-               job_recommendations.sort(
-        key=lambda x: x["match_percentage"],
-        reverse=True
-    )
+                            "is_predicted": role == predicted_role
+
+                        })
+
+                # Sort by highest matching skills
+
+                job_recommendations.sort(
+                    key=lambda x: x["match_percentage"],
+                    reverse=True
+                )
 
 
-# Step 5: Display Result
+            # Step 5: Display Result
 
             return render_template(
-    "resume_result.html",
-    skills=detected_skills,
-    predicted_role=predicted_role,
-    job_recommendations=job_recommendations
-)
+                "resume_result.html",
+                skills=detected_skills,
+                predicted_role=predicted_role,
+                job_recommendations=job_recommendations
+            )
+
+
 
         except Exception as e:
 
@@ -327,7 +413,7 @@ def resume_analyzer():
 
             
 
-    return render_template("resume.html")
+    
 
 if __name__ == "__main__":
    app.run(debug=True)
