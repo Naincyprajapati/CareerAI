@@ -117,6 +117,31 @@
         .back:hover {
             color: white;
         }
+
+        .header-buttons {
+            display: flex ;
+            flex-direction: column ;
+            align-items: center ;
+            gap: 12px ;
+        }
+
+        .saved-jobs-btn {
+            display: inline-block;
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            border: 1px solid #38bdf8;
+            background: transparent !important;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .saved-jobs-btn:hover {
+            background: #38bdf8 !important;
+            color: #0f172a !important;
+        }
     </style>
 </head>
 
@@ -128,14 +153,12 @@
             <h2>🎓 CareerAI</h2>
         </a>
 
-        <a href="/job-recommendation" class="back">← Back</a>
+        <div class="header-buttons">
+            <a href="/job-recommendation" class="back">← Back</a>
+            <a href="/saved-jobs" class="saved-jobs-btn">🔖 My Saved Jobs</a>  
+        </div>
     </header>
 
-    <div class="saved-jobs-container">
-        <a href="/saved-jobs" class="saved-jobs-btn">
-            🔖 My Saved Jobs
-        </a>  
-    </div>
     <h1>💼 CareerAI Job Finder</h1>
     <p style="text-align:center">
         Find real job opportunities based on your skills.

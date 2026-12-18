@@ -9,11 +9,10 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-     background-image:
-                linear-gradient(rgba(3,12,45,0.55), rgba(3,12,45,0.70)),
-                url("/static/hero-bg.jpeg");
-            
-            margin: 0px;
+            background-image:
+            linear-gradient(rgba(3,12,45,0.55), rgba(3,12,45,0.70)),
+            url("/static/hero-bg.jpeg");
+             margin: 0px;
             padding: 30px;
         }
 
@@ -63,9 +62,16 @@
             color: #dc3545;
         }
 
-        li {
-            color:#ddd !important;
+        .matched-list li {
+            color:#16845b;
             margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .missing-list li {
+            color: #dc3545;
+            margin: 10px 0;
+            font-weight: 600;
         }
 
         .recommendation {
@@ -100,7 +106,7 @@
 
     {% if result %}
 
-        <h2>Hello, {{ result.name }}!</h2>
+        <h2>Your Skill Gap Analysis Result</h2>
 
         <p>
             Your Dream Career:
@@ -116,13 +122,12 @@
         <progress class="progress"
         value="{{ result.percentage}}"
         max="100">
-        </progress>   
-        </div>
+        </progress>    
 
         <h2 class="matched">Skills You Already Have</h2>
 
         {% if result.matched %}
-            <ul>
+            <ul class="matched-list">
                 {% for skill in result.matched %}
                     <li>{{ skill }}</li>
                 {% endfor %}
@@ -134,7 +139,7 @@
         <h2 class="missing">Skills You Need to Learn</h2>
 
         {% if result.missing %}
-            <ul>
+            <ul class="missing-list">
                 {% for skill in result.missing %}
                     <li>{{ skill }}</li>
                 {% endfor %}

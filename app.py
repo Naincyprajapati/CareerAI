@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import pickle
 import sqlite3
+import uuid
 import requests
 import os
 from dotenv import load_dotenv
@@ -8,7 +9,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-def fetch_google_jobs(skills):
+def fetch_google_jobs(skills, city=""):
+
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
@@ -44,6 +46,57 @@ def fetch_google_jobs(skills):
     except requests.RequestException as e:
         print("GOOGLE JOBS ERROR:", e)
         return []
+
+# Required skills for different career roles
+
+career_skills = {
+    "Python Developer": [
+        "Python",
+        "OOP",
+        "SQL",
+        "Flask",
+        "Git",
+        "REST API"
+    ],
+
+    "Web Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "Responsive Design",
+        "Git"
+    ],
+
+    "Data Analyst": [
+        "Python",
+        "SQL",
+        "Excel",
+        "Statistics",
+        "Pandas",
+        "Power BI"
+    ],
+
+    "Machine Learning Engineer": [
+        "Python",
+        "Machine Learning",
+        "Statistics",
+        "Pandas",
+        "Scikit-learn",
+        "Deep Learning"
+    ],
+
+    "Full Stack Developer": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Python",
+        "Flask",
+        "SQL",
+        "Git",
+        "REST API"
+    ]
+}
 
 app = Flask(__name__)
 # Load Machine Learning Model
@@ -99,7 +152,6 @@ def skill_gap():
 
     if request.method == "POST":
 
-        name = request.form.get("name", "").strip()
         skills = request.form.get("skills", "").strip()
         role = request.form.get("role", "").strip()
 
@@ -109,50 +161,40 @@ def skill_gap():
                 error="Please enter your skills."
             )
 
-        # First step: Search Google career roles
-        if not role:
-
-            career_roles = fetch_career_roles(skills)
-
+        if not role or role not in career_skills:
             return render_template(
                 "skill_gap.html",
-                career_roles=career_roles,
-                name=name,
-                skills=skills
+                error="Please select a valid career role."
             )
 
-        # Second step: Analyze selected career
-        required = career_skills.get(role)
-
-        if required is None:
-            return render_template(
-                "skill_gap.html",
-                error="This career role is not supported for analysis yet.",
-                career_roles=fetch_career_roles(skills),
-                name=name,
-                skills=skills
-            )
-
+        # Convert user skills into lowercase
         user_skills = [
-            s.strip().lower()
-            for s in skills.split(",")
-            if s.strip()
+            skill.strip().lower()
+            for skill in skills.split(",")
+            if skill.strip()
         ]
 
+        # Get required skills
+        required = career_skills[role]
+
+        # Find matched skills
         matched = [
-            s for s in required
-            if s.lower() in user_skills
+            skill for skill in required
+            if skill.lower() in user_skills
         ]
 
+        # Find missing skills
         missing = [
-            s for s in required
-            if s.lower() not in user_skills
+            skill for skill in required
+            if skill.lower() not in user_skills
         ]
 
+        # Calculate percentage
         percentage = round(
             len(matched) / len(required) * 100
         ) if required else 0
 
+        # Generate recommendation
         recommendation = (
             "You should learn: " + ", ".join(missing)
             if missing else
@@ -160,7 +202,6 @@ def skill_gap():
         )
 
         result = {
-            "name": name,
             "role": role,
             "career": role,
             "percentage": percentage,
@@ -174,10 +215,7 @@ def skill_gap():
             result=result
         )
 
-    return render_template(
-        "skill_gap.html",
-        career_roles=[]
-    )
+    return render_template("skill_gap.html")
 
 
 @app.route("/job-recommendation")
