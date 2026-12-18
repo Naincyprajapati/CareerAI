@@ -103,11 +103,13 @@ button {
 <h1>🎓CareerAI</h1>
 <h2>Skill Gap Analysis</h2>
 
-<form action="/skill-gap" method="POST">
-<label>Name</label>
+{% if error %}
+        <p style="color: #ffdddd; background: #8b0000; padding: 10px; border-radius: 6px;">
+            {{ error }}
+        </p>
+    {% endif %}
 
-<input type="text"
-name="name">
+<form action="/skill-gap" method="POST">
 
 <label>Enter Your Skills:</label>
 
@@ -136,6 +138,17 @@ required>
     <option value="Full Stack Developer">
         Full Stack Developer
     </option>
+    <option value="Java Developer">Java Developer</option>
+    <option value="Cloud Engineer">Cloud Engineer</option>
+    <option value="Cyber Security Analyst">Cyber Security Analyst</option>
+    <option value="Data Scientist">Data Scientist</option>
+    <option value="DevOps Engineer">DevOps Engineer</option>
+    <option value="AI Engineer">AI Engineer</option>
+    <option value="Software Tester">Software Tester</option>
+    <option value="Network Engineer">Network Engineer</option>
+    <option value="Database Administrator">Database Administrator</option>
+    <option value="Android Developer">Android Developer</option>
+
 </select>
 
 <button type="submit">Analyze Skills</button>

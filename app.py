@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import pickle
 import sqlite3
+import uuid
 import requests
 import os
 import pickle
@@ -12,7 +13,7 @@ from PyPDF2 import PdfReader
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-def fetch_google_jobs(skills,city=""):
+def fetch_google_jobs(skills):
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
@@ -48,6 +49,172 @@ def fetch_google_jobs(skills,city=""):
     except requests.RequestException as e:
         print("GOOGLE JOBS ERROR:", e)
         return []
+
+# Required skills for different career roles
+
+career_skills = {
+
+    "Python Developer": [
+        "Python", "OOP", "DSA", "SQL", "MySQL",
+        "Flask", "Django", "Git", "GitHub",
+        "REST API", "JSON", "NumPy", "Pandas",
+        "Pytest", "Debugging", "Data Structures",
+        "Algorithms", "File Handling", "Exception Handling"
+    ],
+
+    "Web Developer": [
+        "HTML", "CSS", "JavaScript", "Bootstrap",
+        "Responsive Design", "React", "Angular",
+        "Vue.js", "Node.js", "Express.js",
+        "PHP", "Python", "Flask", "Django",
+        "REST API", "Git", "GitHub", "JSON",
+        "Web Design", "DOM"
+    ],
+
+    "Data Analyst": [
+        "Python", "SQL", "Excel", "Advanced Excel",
+        "Statistics", "Probability", "Pandas",
+        "NumPy", "Power BI", "Tableau",
+        "Data Visualization", "Matplotlib",
+        "Seaborn", "MySQL", "Data Cleaning",
+        "Data Analysis", "Pivot Tables",
+        "Dashboard", "Business Intelligence"
+    ],
+
+    "Machine Learning Engineer": [
+        "Python", "Machine Learning", "Deep Learning",
+        "Statistics", "Probability", "Pandas",
+        "NumPy", "Scikit-learn", "TensorFlow",
+        "PyTorch", "Neural Networks", "NLP",
+        "Computer Vision", "Feature Engineering",
+        "Data Preprocessing", "Model Training",
+        "Model Evaluation", "Matplotlib",
+        "MLOps", "SQL"
+    ],
+
+    "Full Stack Developer": [
+        "HTML", "CSS", "JavaScript", "React",
+        "Angular", "Node.js", "Express.js",
+        "Python", "Flask", "Django", "SQL",
+        "MySQL", "MongoDB", "REST API",
+        "Git", "GitHub", "Bootstrap", "JSON",
+        "Frontend Development", "Backend Development",
+        "Responsive Design", "Authentication"
+    ],
+
+    "Java Developer": [
+        "Java", "Core Java", "Advanced Java",
+        "OOP", "DSA", "SQL", "MySQL", "JDBC",
+        "Hibernate", "Spring Boot", "Spring Framework",
+        "Microservices", "REST API", "Maven",
+        "Gradle", "Git", "GitHub", "JUnit",
+        "Multithreading", "Collections Framework",
+        "Exception Handling", "JSP", "Servlets"
+    ],
+
+    "Cloud Engineer": [
+        "AWS", "Microsoft Azure", "Google Cloud",
+        "Linux", "Networking", "Docker",
+        "Kubernetes", "EC2", "S3", "IAM",
+        "Terraform", "Cloud Computing", "CI/CD",
+        "Cloud Security", "Load Balancing",
+        "Virtual Machines", "Serverless Computing",
+        "Monitoring", "Python", "Git"
+    ],
+
+    "Cyber Security Analyst": [
+        "Networking", "Linux", "Python",
+        "Cyber Security", "Ethical Hacking",
+        "Cryptography", "Network Security",
+        "SIEM", "Vulnerability Assessment",
+        "Penetration Testing", "Firewall",
+        "Incident Response", "Threat Intelligence",
+        "Security Auditing", "Wireshark",
+        "Nmap", "Kali Linux", "IDS",
+        "IPS", "Security Monitoring"
+    ],
+
+    "Data Scientist": [
+        "Python", "R", "Statistics", "Probability",
+        "Machine Learning", "Deep Learning",
+        "Pandas", "NumPy", "Matplotlib",
+        "Seaborn", "SQL", "Scikit-learn",
+        "TensorFlow", "PyTorch", "Tableau",
+        "Power BI", "Data Visualization",
+        "Feature Engineering", "Data Cleaning",
+        "Predictive Modeling", "NLP",
+        "Big Data", "Hypothesis Testing"
+    ],
+
+    "DevOps Engineer": [
+        "Linux", "Docker", "Jenkins", "Kubernetes",
+        "AWS", "Azure", "Git", "GitHub",
+        "Terraform", "Ansible", "CI/CD",
+        "Python", "Shell Scripting", "Bash",
+        "Networking", "Monitoring", "Prometheus",
+        "Grafana", "GitHub Actions", "Maven",
+        "Nginx", "Infrastructure as Code",
+        "Configuration Management"
+    ],
+
+    "AI Engineer": [
+        "Python", "Machine Learning", "Deep Learning",
+        "NLP", "TensorFlow", "PyTorch",
+        "Neural Networks", "Scikit-learn",
+        "Generative AI", "Large Language Models",
+        "Computer Vision", "NumPy", "Pandas",
+        "Hugging Face", "OpenAI API",
+        "Prompt Engineering", "Transformers",
+        "RAG", "LangChain", "Vector Database",
+        "Model Deployment", "Fine Tuning"
+    ],
+
+    "Software Tester": [
+        "Manual Testing", "Automation Testing",
+        "Python", "Java", "Selenium", "Playwright",
+        "API Testing", "Postman", "SQL", "JIRA",
+        "Test Cases", "Bug Tracking",
+        "Regression Testing", "SDLC", "STLC",
+        "Functional Testing", "Non Functional Testing",
+        "Performance Testing", "JMeter",
+        "Test Automation", "Agile Testing"
+    ],
+
+    "Network Engineer": [
+        "Networking", "CCNA", "TCP/IP", "Linux",
+        "Routing", "Switching", "DNS", "DHCP",
+        "LAN", "WAN", "Network Security",
+        "VPN", "Firewall", "Subnetting",
+        "OSI Model", "Cisco", "VLAN",
+        "Wireless Networking", "IPv4", "IPv6",
+        "Network Troubleshooting", "Wireshark"
+    ],
+
+    "Database Administrator": [
+        "SQL", "MySQL", "Oracle", "PostgreSQL",
+        "MongoDB", "Database Management",
+        "Database Design", "Backup", "Recovery",
+        "Indexing", "Database Security",
+        "Performance Tuning", "Linux", "PL/SQL",
+        "Database Administration", "Stored Procedures",
+        "Triggers", "Normalization",
+        "Query Optimization", "Replication",
+        "Data Modeling", "Database Monitoring"
+    ],
+
+    "Android Developer": [
+        "Java", "Kotlin", "Android Studio", "XML",
+        "Firebase", "SQLite", "Jetpack Compose",
+        "Android SDK", "REST API", "JSON",
+        "Git", "GitHub", "Gradle",
+        "Room Database", "Material Design",
+        "Android UI", "MVVM Architecture",
+        "Coroutines", "Retrofit",
+        "App Development", "Activity Lifecycle",
+        "RecyclerView", "Navigation Component"
+    ]
+
+}
 
 app = Flask(__name__)
 # Load Machine Learning Model
@@ -103,7 +270,6 @@ def skill_gap():
 
     if request.method == "POST":
 
-        name = request.form.get("name", "").strip()
         skills = request.form.get("skills", "").strip()
         role = request.form.get("role", "").strip()
 
@@ -113,50 +279,40 @@ def skill_gap():
                 error="Please enter your skills."
             )
 
-        # First step: Search Google career roles
-        if not role:
-
-            career_roles = fetch_career_roles(skills)
-
+        if not role or role not in career_skills:
             return render_template(
                 "skill_gap.html",
-                career_roles=career_roles,
-                name=name,
-                skills=skills
+                error="Please select a valid career role."
             )
 
-        # Second step: Analyze selected career
-        required = career_skills.get(role)
-
-        if required is None:
-            return render_template(
-                "skill_gap.html",
-                error="This career role is not supported for analysis yet.",
-                career_roles=fetch_career_roles(skills),
-                name=name,
-                skills=skills
-            )
-
+        # Convert user skills into lowercase
         user_skills = [
-            s.strip().lower()
-            for s in skills.split(",")
-            if s.strip()
+            skill.strip().lower()
+            for skill in skills.split(",")
+            if skill.strip()
         ]
 
+        # Get required skills
+        required = career_skills[role]
+
+        # Find matched skills
         matched = [
-            s for s in required
-            if s.lower() in user_skills
+            skill for skill in required
+            if skill.lower() in user_skills
         ]
 
+        # Find missing skills
         missing = [
-            s for s in required
-            if s.lower() not in user_skills
+            skill for skill in required
+            if skill.lower() not in user_skills
         ]
 
+        # Calculate percentage
         percentage = round(
             len(matched) / len(required) * 100
         ) if required else 0
 
+        # Generate recommendation
         recommendation = (
             "You should learn: " + ", ".join(missing)
             if missing else
@@ -164,7 +320,6 @@ def skill_gap():
         )
 
         result = {
-            "name": name,
             "role": role,
             "career": role,
             "percentage": percentage,
@@ -178,10 +333,7 @@ def skill_gap():
             result=result
         )
 
-    return render_template(
-        "skill_gap.html",
-        career_roles=[]
-    )
+    return render_template("skill_gap.html")
 
 
 @app.route("/job-recommendation")
