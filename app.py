@@ -4,16 +4,13 @@ import sqlite3
 import uuid
 import requests
 import os
-import pickle
-import sqlite3
-import uuid
 from dotenv import load_dotenv
 from pypdf import PdfReader
 
 load_dotenv()
 
 SERPAPI_KEY = os.getenv("SERPAPI_KEY")
-def fetch_google_jobs(skills):
+def fetch_google_jobs(skills,city=""):
     params = {
         "engine": "google_jobs",
         "q": skills + " jobs",
