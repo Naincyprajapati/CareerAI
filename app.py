@@ -345,6 +345,14 @@ def how_it_works():
 
 @app.route("/jobs", methods=["GET", "POST"])
 def jobs():
+    user_id = get_user_id()
+
+    conn = sqlite3.connect("careerai.db")
+    cursor = conn.cursor()
+    cursor.execute("SELECT title, company FROM saved_jobs WHERE user_id = ?", (user_id,))
+    saved_keys = {f"{row[0]}|{row[1]}" for row in cursor.fetchall()}
+    conn.close()
+
     print("JOBS ROUTE HIT:", request.method)
     if request.method == "POST":
         skills = request.form.get("skills", "").strip()
@@ -366,10 +374,10 @@ def jobs():
             "jobs.html",
             jobs=jobs_list,
             searched_skills=skills,
-            searched_city=city
+            searched_city=city,
+            saved_keys=saved_keys
         )
-
-    return render_template("jobs.html")
+    return render_template("jobs.html", saved_keys=saved_keys)
 
 @app.route("/save-job", methods=["POST"])
 def save_job():

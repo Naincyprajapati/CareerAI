@@ -150,6 +150,32 @@
             background: #38bdf8 !important;
             color: #0f172a !important;
         }
+
+        .skill-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .chip {
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            color: #e0f2fe;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .chip:hover {
+            background: #38bdf8;
+            color: #06143b;
+            font-weight: 600;
+        }
     </style>
 </head>
 
@@ -178,22 +204,51 @@
         <!--Skills Input-->
         <input
             type="text"
+            id="skills-input"
             name="skills"
             placeholder="Enter your skills (e.g. Python,Java SQL)"
             value="{{ searched_skills or '' }}"
+            autocomplete="off"
             required
         >
+
+        <!--Quick Skill Chips-->
+        <div class="skill-chips">
+            <span class="chip" onclick="addSkill('Python')">+ Python</span>
+            <span class="chip" onclick="addSkill('Web Development')">+ Web Development</span>
+            <span class="chip" onclick="addSkill('Data Analyst')">+ Data Analyst</span>
+            <span class="chip" onclick="addSkill('Java')">+ Java</span>
+            <span class="chip" onclick="addSkill('SQL')">+ SQL</span>
+            <span class="chip" onclick="addSkill('React')">+ React</span>
+            <span class="chip" onclick="addSkill('Machine Learning')">+ Machine Learning</span>
+            <span class="chip" onclick="addSkill('Full Stack')">+ Full Stack</span>
+        </div>
+
 
         <label>Enter your preferred city:</label>
 
         <!--Preferred City Input-->
         <input
             type="text"
+            id="city-input"
             name="city"
             placeholder="Enter your preferred city (e.g. Lucknow, Delhi, Mumbai)"
             value="{{ searched_city or '' }}"
+            autocomplete="off"
         >
-        
+
+        <!--City Chips-->
+        <div class="skill-chips">
+            <span class="chip" onclick="addCity('Lucknow')">+ Lucknow</span>
+            <span class="chip" onclick="addCity('Delhi NCR')">+ Delhi NCR</span>
+            <span class="chip" onclick="addCity('Mumbai')">+ Mumbai</span>
+            <span class="chip" onclick="addCity('Bangalore')">+ Bangalore</span>
+            <span class="chip" onclick="addCity('Hyderabad')">+ Hyderabad</span>
+            <span class="chip" onclick="addCity('Pune')">+ Pune</span>
+            <span class="chip" onclick="addCity('Chennai')">+ Chennai</span>
+            <span class="chip" onclick="addCity('Remote')">+ Remote</span>
+        </div>
+
         <!--Find Jobs Button-->
         <button type="submit">Find Jobs</button>
     </form>
@@ -243,29 +298,45 @@
            View Job
         </a>
     {% endif %}
+    {% set current_key = job.get('title', '') ~ '|' ~ job.get('company_name', '') %}
 
-    <form method="POST" action="/save-job">
-
-        <input type="hidden" name="title" value="{{ job.title }}">
-        <input type="hidden" name="company" value="{{ job.company_name }}">
-        <input type="hidden" name="location" value="{{ job.location }}">
-        <input type="hidden" name="via" value="{{ job.via }}">
-        <input type="hidden" name="description" value="{{ job.description }}">
-        <input type="hidden" name="apply_link" value="{{ job.apply_options[0].link if job.apply_options else '' }}">
-        <input type="hidden" name="share_link" value="{{ job.share_link }}">
-
-        <button type="submit">🔖 Save Job</button>
-
-    </form>
-
-</div>
-            </div>
+   {% if saved_keys and current_key in saved_keys %}
+       <button type="button" style="background-color: #16a34a; color: white; border: none; padding: 12px 22px; border-radius:8px; font-weight: bold; margin-left: 8px; cursor: default;">Saved ✔</button>
+   {% else %}
+        <form method="POST" action="/save-job">
+            <input type="hidden" name="title" value="{{ job.title }}">
+            <input type="hidden" name="company" value="{{ job.company_name}}">
+            <input type="hidden" name="location" value="{{ job.location}}">
+            <input type="hidden" name="via" value="{{ job.via}}">
+            <input type="hidden" name="description" value="{{ job.description }}">
+            <input type="hidden" name="apply_link" value="{{ job.apply_options[0].link if job.apply_options else '' }}">
+            <input type="hidden" name="share_link" value="{{ job.share_link }}">
+            <button type="submit">🔖 Save Job</button>
+        </form>
+    {% endif %}
+    </div>
+    </div>
         {% endfor %}
 
-    {% elif searched_skills %}
+        {% elif searched_skills %}
         <p>No jobs found. Try different skills.</p>
-    {% endif %}
+        {% endif %}
 
 </div>
+<script>
+    function addSkill(skill) {
+        const input = document.getElementById('skills-input');
+        let current = input.value.trim();
+
+        if (current ==="") {
+            input.value = skill;
+        } else if (!current.toLowerCase().includes(skill.toLowerCase())) {
+            input.value = current + ", " + skill;
+        }
+    }
+    function addCity(city) {
+        document.getElementById('city-input').value = city;
+    }
+</script>
 </body>
 </html>
