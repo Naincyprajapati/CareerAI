@@ -8,7 +8,11 @@ import pickle
 import sqlite3
 import uuid
 from dotenv import load_dotenv
+<<<<<<< Updated upstream
 from PyPDF2 import PdfReader
+=======
+from pypdf import PdfReader
+>>>>>>> Stashed changes
 
 load_dotenv()
 
@@ -577,10 +581,15 @@ def resume_analyzer():
             predicted_role = None
             job_recommendations = []
 
+         # Convert detected skills to lowercase
+            detected_lower = [
+                skill.lower() for skill in detected_skills
+            ]
             if detected_skills:
 
                 skills_text = " ".join(detected_skills)
 
+<<<<<<< Updated upstream
                 predicted_role = ml_model.predict([skills_text])[0]
 
                 detected_lower = [
@@ -628,6 +637,48 @@ def resume_analyzer():
                     key=lambda x: x["match_percentage"],
                     reverse=True
                 )
+=======
+             # ML Model Prediction
+                predicted_role = ml_model.predict([skills_text])[0]
+
+
+            # Calculate Career Matches 
+            for role, required_skills in career_skills.items():
+
+                matched_skills = [
+                    skill for skill in required_skills
+                    if skill.lower() in detected_lower
+                ]
+
+                missing_skills = [
+                    skill for skill in required_skills
+                    if skill.lower() not in detected_lower
+                ]
+
+                match_percentage = round(
+                    (len(matched_skills) / len(required_skills)) * 100,2
+                )
+
+            job_recommendations.append({
+
+                "role": role,
+
+                "match_percentage": match_percentage,
+
+                "matched_skills": matched_skills,
+
+                "missing_skills": missing_skills,
+
+                "is_predicted": role == predicted_role
+
+            })
+
+            # Sort by skill match percentage
+            job_recommendations.sort(
+                key=lambda x: x["match_percentage"],
+                reverse=True
+            )
+>>>>>>> Stashed changes
 
 
             # Step 5: Display Result

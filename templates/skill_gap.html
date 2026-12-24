@@ -1,140 +1,172 @@
 <!DOCTYPE html>
 <html>
 <head>
-        <meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CareerAI Skill Gap Analysis</title>
+    <title>CareerAI Skill Gap Analysis</title>
 
-<style>
-body {
-    
-    
-    padding: 0px;
-    padding: 0%;
-
-    font-family: Arial, sans-serif;
+  <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
             color:white;
             background: #06143b;
-}
+        }
 
-.container {
-    background:  #0756a5;
-    max-width: 600px;
-    margin: auto;
-    padding: 50px;
-    border-radius: 15px;
-     
-}
+        .container {
+            background: rgba(11, 43, 99, 0.78);
+            background-filter: blur(8px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            max-width: 600px;
+            margin: auto;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
 
-h1 {
-    text-align: center;
-    color: white;
-}
+        h1 {
+            text-align: center;
+            color: white;
+        }
 
-input, select, button {
-    width: 100%;
-    padding: 13px;
-    margin: 12px 0;
-    box-sizing: border-box;
-    border-radius: 6px;
-}
+        input, select, button {
+            width: 100%;
+            padding: 13px;
+            margin: 12px 0;
+            box-sizing: border-box;
+            border-radius: 6px;
+        }
 
-button {
-    
-    background: linear-gradient(90deg, #4c6fff, #b44cff);
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-}
+        button {
+            background: linear-gradient(90deg, #4c6fff, #b44cff);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
    
-.back {
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .hero-title h2 {
+            font-size: 38px;
+            margin:0 0 10px 0;
+            color: #ffffff;
+        }
+
+        .hero-title h2 span{
+            color: #38bdf8;
+        }
+
+        .hero-title p {
+            color: #cbd5e1;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .logo {
             color: white;
             text-decoration: none;
-           
-            padding: 10px 10px;
-            border-radius: 25px;
+            font-size: 27px;
+            font-weight: bold;
         }
+        
         .page {
             min-height: 100vh;
-            background-image:
-                linear-gradient(rgba(3,12,45,0.55), rgba(3,12,45,0.70)),
-                url("/static/hero-bg.jpeg");
+            background-image:linear-gradient(rgba(6,20,59,0.82), rgba(6,20,59,0.88)),url("/static/hero-bg.jpeg");
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
             padding: 30px 50px;
         }
 
-.back-button {
-            text-decoration:none;
-            color: white;
+        .back-button {
+            color:white;
+            text-decoration: none;
             border: 1px solid #38bdf8;
-            padding: 10px 20px;
-            border-radius: 20px;
-            margin-left: 410px;
-            margin-top: 30px;
-            
+            padding:10px 18px;
+            border-radius: 25px;
         }
-.result {
-   background: rgb(from color r g b);
-    padding: 20px;
-    margin-top: 20px;
-    border-radius: 10px;
-}
 
-.success { color: green; }
-.danger { color: red; }
-</style>
+        .back-button:hover {
+            background: #38bdf8;
+            border-color: #38bdf8;
+            color: #06143b;
+        }
+
+        .result {
+            background: rgba(6, 20, 59, 0.7);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        .success { color: green; }
+        .danger { color: red; }
+    </style>
 </head>
 
 <body>
-<div class="page">
-<div class="container">
-<nav>
-         
-         <a href="/skill-gap" class="tool-card"></a>
-        <a href="/get-started" class="back">← Back to Features</a>
-         <header>
-        
-            <a href="/" class="back-button">← Back to Home</a>
-        </header>
+    <div class="page">
+        <div class="top-bar">
+            <a href="/" class="logo">🎓 CareerAI</a>
+            <a href="/get-started" class="back-button">← Back</a>
+        </div>
 
-    </nav>
-<h1>🎓CareerAI</h1>
-<h2>Skill Gap Analysis</h2>
+        <div class="hero-title">
+            <h2>Skill <span>Gap Analysis</span></h2>
+            <p>Enter your current skills to discover missing skills and build your learning roadmap.</p>
+        </div>
+    <div class="container">
 
-{% if error %}
+    {% if error %}
         <p style="color: #ffdddd; background: #8b0000; padding: 10px; border-radius: 6px;">
             {{ error }}
         </p>
     {% endif %}
 
-<form action="/skill-gap" method="POST">
+    <form action="/skill-gap" method="POST">
 
-<label>Enter Your Skills:</label>
+        <label>Enter Your Skills:</label>
 
-<input type="text"
-name="skills"
-placeholder="Python, HTML, CSS"
-required>
+        <input type="text"
+            name="skills"
+            placeholder="Python, HTML, CSS"
+            required>
 
+        <label for="role">Select Your Dream Career</label>
 
+        <select id="role" name="role" required>
+            <option value="">-- Select Career Role --</option>
 
-<label for="role">Select Your Dream Career</label>
+            <option value="Python Developer">Python Developer</option>
 
-<select id="role" name="role" required>
-    <option value="">-- Select Career Role --</option>
+            <option value="Web Developer">Web Developer</option>
 
-    <option value="Python Developer">Python Developer</option>
+            <option value="Data Analyst">Data Analyst</option>
 
-    <option value="Web Developer">Web Developer</option>
+            <option value="Machine Learning Engineer">
+                Machine Learning Engineer
+            </option>
 
-    <option value="Data Analyst">Data Analyst</option>
+            <option value="Full Stack Developer">
+                Full Stack Developer
+            </option>
+        </select>
 
-    <option value="Machine Learning Engineer">
-        Machine Learning Engineer
-    </option>
+        <button type="submit">Analyze Skills</button>
 
+<<<<<<< Updated upstream
     <option value="Full Stack Developer">
         Full Stack Developer
     </option>
@@ -150,46 +182,45 @@ required>
     <option value="Android Developer">Android Developer</option>
 
 </select>
+=======
+    </form>
+>>>>>>> Stashed changes
 
-<button type="submit">Analyze Skills</button>
+    {% if result %}
 
-</form>
+    <div class="result">
 
-{% if result %}
+    <h2>Analysis Result</h2>
 
-<div class="result">
+    <h3>Career: {{ result.career }}</h3>
 
-<h2>Analysis Result</h2>
+    <h2>Skill Match: {{ result.percentage }}%</h2>
 
-<h3>Career: {{ result.career }}</h3>
+    <h3 class="success">Matched Skills</h3>
 
-<h2>Skill Match: {{ result.percentage }}%</h2>
+    {% for skill in result.matched %}
+    <p>✔ {{ skill }}</p>
+    {% else %}
+    <p>No matching skills.</p>
+    {% endfor %}
 
-<h3 class="success">Matched Skills</h3>
+    <h3 class="danger">Missing Skills</h3>
 
-{% for skill in result.matched %}
-<p>✔ {{ skill }}</p>
-{% else %}
-<p>No matching skills.</p>
-{% endfor %}
+    {% for skill in result.missing %}
+    <p>✘ {{ skill }}</p>
+    {% else %}
+    <p>All skills matched!</p>
+    {% endfor %}
 
-<h3 class="danger">Missing Skills</h3>
+    <h3>Learning Roadmap</h3>
 
-{% for skill in result.missing %}
-<p>✘ {{ skill }}</p>
-{% else %}
-<p>All skills matched!</p>
-{% endfor %}
+    {% for skill in result.missing %}
+    <p>📚 Learn {{ skill }}</p>
+    {% endfor %}
 
-<h3>Learning Roadmap</h3>
-
-{% for skill in result.missing %}
-<p>📚 Learn {{ skill }}</p>
-{% endfor %}
-
-</div>
-{% endif %}
-</div>
-</div>
+    </div>
+        {% endif %}
+    </div>
+    </div>
 </body>
 </html>
