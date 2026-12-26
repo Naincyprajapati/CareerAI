@@ -17,7 +17,12 @@
         }
 
         body {
-            background: linear-gradient(135deg, #080c24, #151447, #24145c);
+            background: linear-gradient(rgba(3, 10, 35, 0.85), rgba(3, 10, 35, 0.90)),
+            url("{{ url_for('static', filename='hero-bg.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             color: white;
             min-height: 100vh;
             padding: 40px 20px;
@@ -173,59 +178,137 @@
                 padding: 20px;
             }
         }
-/* Career Matches Table Styling */
+        /* Career Matches Table Styling */
 
-.career-section {
-    width: 100%;
-    margin-top: 25px;
-    overflow-x: auto;
-}
+        .career-section {
+            width: 100%;
+            margin-top: 25px;
+            overflow-x: auto;
+        }
 
-.career-section table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px;
-    table-layout: fixed;
-}
+        .career-section table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            table-layout: fixed;
+        }
 
-.career-section th,
-.career-section td {
-    padding: 12px 18px;
-    text-align: left;
-    font-size: 15px;
-}
+        .career-section th,
+        .career-section td {
+            padding: 12px 18px;
+            text-align: left;
+            font-size: 15px;
+        }
 
-.career-section th:nth-child(1),
-.career-section td:nth-child(1) {
-    width: 40%;
-}
+        .career-section th:nth-child(1),
+        .career-section td:nth-child(1) {
+            width: 40%;
+        }
 
-.career-section th:nth-child(2),
-.career-section td:nth-child(2) {
-    width: 30%;
-}
+        .career-section th:nth-child(2),
+        .career-section td:nth-child(2) {
+            width: 30%;
+        }
 
-.career-section th:nth-child(3),
-.career-section td:nth-child(3) {
-    width: 30%;
-}
+        .career-section th:nth-child(3),
+        .career-section td:nth-child(3) {
+            width: 30%;
+        }
 
-.career-section th {
-    color: #8edfff;
-    font-size: 16px;
-}
+        .career-section th {
+            color: #8edfff;
+            font-size: 16px;
+        }
 
-.career-section tbody tr {
-    background: rgba(255,255,255,0.05);
-}
+        .career-section tbody tr {
+            background: rgba(255,255,255,0.05);
+        }
 
-.career-section tbody td:first-child {
-    border-radius: 8px 0 0 8px;
-}
+        .career-section tbody td:first-child {
+            border-radius: 8px 0 0 8px;
+        }
 
-.career-section tbody td:last-child {
-    border-radius: 0 8px 8px 0;
-}
+        .career-section tbody td:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #38bdf8;
+            color: #080c24;
+        }
+
+        .progress-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            max-width: 130px;
+            height: 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            border-radius: 10px;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .header h1 {
+                -webkit-text-fill-color: #1e3a8a !important;
+                color: #1e3a8a;
+            }
+            .skill, .badge {
+                background: #e2e8f0 !important;
+                color: #0f172a !important;
+                border: 1px solid #94a3b8 !important;
+                box-shadow: none !important;
+            }
+            .header p, .section h2, .section p, .card h3, .card p, td, th {
+                color: #1e293b !important;
+            }
+            .card, .section, .career-section tbody tr {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .top-bar, .buttons, .footer {
+                display: none !important;
+            }
+        }
+
     </style>
 
 </head>
@@ -233,6 +316,10 @@
 <body>
 
 <div class="container">
+    <div class="top-bar">
+        <a href="/" class="logo">🎓 CareerAI</a>
+        <a href="{{ url_for('resume_analyzer')}}" class="back-btn">← Back</a>
+    </div>
 
     <div class="header">
 
@@ -373,7 +460,14 @@
             <tr>
                 <td>{{ job.role }}</td>
 
-                <td>{{ job.match_percentage }}%</td>
+                <td>
+                    <div class="progress-wrapper">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: {{ job.match_percentage }}%;"></div>
+                        </div>
+                        <span>{{ job.match_percentage }}%</span>
+                    </div>
+                </td>
 
                 <td>
                     {% if job.match_percentage >= 80 %}
@@ -415,12 +509,18 @@
 
     <div class="buttons">
 
-        <a href="{{ url_for('resume_analyzer') }}" class="btn primary">
-    ↻ Analyze Another Resume
+        {% if skills %}
+        <a href="{{ url_for('jobs', skills=skills[:5]|join(',')) }}" class="btn primary" style="background: linear-gradient(90deg, #0ea5e9, #2563eb);">
+           💼 Find Matching Jobs →
         </a>
+        {% endif %}
 
-        <a href="/" class="btn secondary">
-            ⌂ Back to Home
+        <button onclick="window.print()" class="btn primary" style="border: none; cursor: pointer; font-size: 16px;">
+           📥 Download Career Report
+        </button>
+
+        <a href="{{ url_for('resume_analyzer') }}" class="btn secondary">
+            ↻ Analyze Another Resume
         </a>
 
     </div>

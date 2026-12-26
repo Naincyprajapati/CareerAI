@@ -326,13 +326,19 @@
 <script>
     function addSkill(skill) {
         const input = document.getElementById('skills-input');
-        let current = input.value.trim();
+        let skillsArray = input.value
+            .split(',')
+            .map(s => s.trim())
+            .filter(s => s !== "");
 
-        if (current ==="") {
-            input.value = skill;
-        } else if (!current.toLowerCase().includes(skill.toLowerCase())) {
-            input.value = current + ", " + skill;
+        const index = skillsArray.findIndex(s => s.toLowerCase() === skill.toLowerCase());
+
+        if (index === -1) {
+            skillsArray.push(skill);
+        } else {
+            skillsArray.splice(index, 1);
         }
+        input.value = skillsArray.join(',');
     }
     function addCity(city) {
         document.getElementById('city-input').value = city;

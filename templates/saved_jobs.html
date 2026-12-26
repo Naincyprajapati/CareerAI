@@ -11,12 +11,20 @@
         }
 
         body {
-            margin: 0;
-            padding: 30px 20px;
-            background: #06143b;
-            color: white;
             font-family: Arial, sans-serif;
-        }
+            background:
+              linear-gradient(rgba(3, 10, 35, 0.82), rgba(3, 10, 35, 0.88)),
+              url("{{ url_for('static', filename='hero-bg.jpeg') }}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: white;
+            margin: 0;
+            padding: 30px;
+            min-height: 100vh;
+            box-sizing: border-box;
+      }
 
         .container {
             max-width: 900px;

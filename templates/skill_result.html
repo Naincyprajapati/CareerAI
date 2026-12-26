@@ -182,10 +182,115 @@
             }
         }
 
+        .top-bar {
+            max-width: 850px;
+            margin: 0 auto 25px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .top-back-btn {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #38bdf8;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .top-back-btn:hover {
+            background: #38bdf8;
+            color: #030c2d;
+        }
+
+        .learn-link {
+            display: inline-block;
+            margin-left: 12px;
+            padding: 3px 12px;
+            background: rgba(56, 189, 248,0.2);
+            border: 1px solid #38bdf8;
+            color: #e0f2fe;
+            text-decoration: none;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: normal;
+            transition: 0.2s;
+        }
+
+        .learn-link:hover {
+            background: #38bdf8;
+            color: #030c2d;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .container {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+            h1, h2, p, strong, li, .recommendation {
+                color: #0f172a !important;
+            }
+            .percentage {
+                color: #0d9488 !important;
+            }
+            .recommendation {
+                background: #f1f5f9 !important;
+            }
+            .top-bar, .action-buttons, .learn-link {
+                display: none !important;
+            }
+        }
+
     </style>
 </head>
 
 <body>
+
+<div class="top-bar">
+    <a href="/" class="logo">🎓 CareerAI</a>
+    <a href="/skill-gap" class="top-back-btn">← Back</a>
+</div>
 
 <div class="container">
 
@@ -238,7 +343,12 @@
 
             <ul class="missing-list">
                 {% for skill in result.missing %}
-                    <li>{{ skill }}</li>
+                    <li>
+                        {{ skill }}
+                        <a href="https://youtube.com{{ skill }}+tutorial+for+beginners" target="_blank" class="learn-link">
+                           📚 Learn Now
+                        </a>
+                    </li>
                 {% endfor %}
             </ul>
 
@@ -265,9 +375,21 @@
 
     {% endif %}
 
-    <a href="/skill-gap" class="back">
-        ← Analyze Again
-    </a>
+    <div class="action-buttons">
+        {% if result %}
+        <a href="{{ url_for('jobs', skills=result.role) }}" class="action-btn" style="background: linear-gradient(90deg, #0ea5e9, #2563eb);">
+           💼 Find {{ result.role }} Jobs →
+        </a>
+        {% endif %}
+
+        <button onclick="window.print()" class="action-btn" style="background: linear-gradient(90deg, #6366f1, #a855f7);">
+           📥 Download Skill Report
+        </button>
+
+        <a href="/skill-gap" class="action-btn" style="border: 1.5px solid white; background: transparent;">
+            ↻ Analyze Again
+        </a>
+    </div>   
 
 </div>
 

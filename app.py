@@ -222,6 +222,7 @@ with open(MODEL_PATH, "rb") as file:
     ml_model = pickle.load(file)
 
 app.secret_key = os.getenv("FLASK_SECRET_KEY", "careerai-dev-secret-key")
+app.config["PERMANENT_SESSION_LIFETIME"] = 2592000
 
 def init_db():
     conn = sqlite3.connect("careerai.db")
@@ -251,6 +252,7 @@ def init_db():
 init_db()
 
 def get_user_id():
+    session.permanent = True
     if "user_id" not in session:
         session["user_id"] = str(uuid.uuid4())
     return session["user_id"]
@@ -262,6 +264,7 @@ def home():
 @app.route("/get-started")
 def get_started():
     return render_template("features.html")
+
 @app.route("/skill-gap", methods=["GET", "POST"])
 def skill_gap():
 
@@ -377,7 +380,9 @@ def jobs():
             searched_city=city,
             saved_keys=saved_keys
         )
-    return render_template("jobs.html", saved_keys=saved_keys)
+    
+    prefill_skills = request.args.get("skills", "")
+    return render_template("jobs.html", saved_keys=saved_keys, searched_skills=prefill_skills)
 
 @app.route("/save-job", methods=["POST"])
 def save_job():
@@ -404,7 +409,7 @@ def save_job():
     conn.commit()
     conn.close()
 
-    return redirect(request.referrer or url_for("jobs"))
+    return {"status": "saved"}
 
 @app.route("/saved-jobs")
 def saved_jobs():
